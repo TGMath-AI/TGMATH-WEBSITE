@@ -8,6 +8,7 @@ import {
   PrimaryLink,
   OutlineLink,
 } from "@/components/pages/page-shell";
+import { ApplicationForm } from "@/components/co-working/application-form";
 
 export const metadata: Metadata = {
   title: "Co-working Space — T-Hub | MATH",
@@ -16,11 +17,11 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  "Plug-and-play workspace",
-  "Options from 1 to 25 seats",
-  "Cabin spaces",
-  "Meeting rooms and event spaces",
-  "Ergonomic setups",
+  { title: "Plug-and-play workspace", image: "/workspace/plug-and-play.jpg" },
+  { title: "Workspaces from 1 to 25 seats", image: "/workspace/workspaces-1-25-seats.jpg" },
+  { title: "Cabin spaces", image: "/workspace/cabin-spaces.jpg" },
+  { title: "Meeting rooms & event spaces", image: "/workspace/meeting-rooms-events.jpg" },
+  { title: "Enhanced ergonomic setups", image: "/workspace/ergonomic-setups.jpg" },
 ];
 
 const plans = [
@@ -89,7 +90,7 @@ export default function CoWorkingPage() {
         lead="T-Hub offers a fully managed workspace with infrastructure and facilities designed to support startups and teams—plus a vibrant community of founders, mentors, and investors."
         actions={
           <>
-            <PrimaryLink href="/#contact">Apply now</PrimaryLink>
+            <PrimaryLink href="#apply">Apply now</PrimaryLink>
             <OutlineLink href="/#contact">Track application status</OutlineLink>
           </>
         }
@@ -99,32 +100,89 @@ export default function CoWorkingPage() {
         <div className="max-w-2xl mb-12">
           <SectionLabel>Workspace features</SectionLabel>
           <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
-            Everything set up to build.
+            India&apos;s best-in-class infrastructure and facilities.
           </h2>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="grid gap-px bg-foreground/10 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
-            <span
-              key={feature}
-              className="inline-flex items-center gap-2 border border-foreground/15 rounded-full px-5 py-2 text-sm text-muted-foreground"
-            >
-              <Check className="w-4 h-4" />
-              {feature}
-            </span>
+            <div key={feature.title} className="bg-background group">
+              <div className="aspect-[4/3] overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={feature.image}
+                  alt={feature.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6 flex items-center gap-2">
+                <Check className="w-4 h-4 shrink-0" />
+                <span className="font-medium">{feature.title}</span>
+              </div>
+            </div>
           ))}
         </div>
       </PageSection>
 
       <PageSection>
-        <div className="max-w-2xl mb-12">
-          <SectionLabel>Flexible plans</SectionLabel>
-          <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
-            Plans that scale with your team.
-          </h2>
-          <p className="mt-6 text-muted-foreground leading-relaxed">
-            Flexible workspace options designed to help startups manage operational costs and adapt
-            as teams grow. Availability, terms, access, and pricing are confirmed at application.
-          </p>
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div>
+            <SectionLabel>Community</SectionLabel>
+            <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+              Be part of a vibrant community.
+            </h2>
+            <p className="mt-6 text-muted-foreground leading-relaxed">
+              Startups, mentors, investors, industry leaders, serial entrepreneurs, and government
+              collaborate, network, and create shared value every day at T-Hub.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {[
+                "Exclusive access to a host of programs and learning opportunities",
+                "Choose from a wide range of networking opportunities & events",
+                "Network with the experienced, resourceful T-Hub team",
+              ].map((item) => (
+                <li key={item} className="flex gap-3 text-muted-foreground">
+                  <Check className="w-4 h-4 mt-1 shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <PrimaryLink href="#apply">Looking for seats?</PrimaryLink>
+            </div>
+          </div>
+          <div className="aspect-[4/3] overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/workspace/vibrant-community.jpg"
+              alt="A vibrant community lounge at T-Hub"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </PageSection>
+
+      <PageSection>
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-12">
+          <div>
+            <SectionLabel>Flexible plans</SectionLabel>
+            <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+              Scalable, flexible plans.
+            </h2>
+            <p className="mt-6 text-muted-foreground leading-relaxed">
+              Choose from a range of scalable, flexible plans and manage your operational expenses
+              better. No hidden costs or surprises—get all the exclusive benefits at no additional
+              cost. No need for long term commitment; get 24/7 access to the facility for as long as
+              you need it.
+            </p>
+          </div>
+          <div className="aspect-[4/3] overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/workspace/scalable-flexible.jpg"
+              alt="Flexible workspace seating at T-Hub"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
 
         <div className="grid gap-px bg-foreground/10 md:grid-cols-2 lg:grid-cols-4">
@@ -156,7 +214,7 @@ export default function CoWorkingPage() {
                 ))}
               </ul>
               <a
-                href="/#contact"
+                href="#apply"
                 className={`py-3 text-center text-sm font-medium transition-colors ${
                   plan.popular
                     ? "bg-foreground text-background hover:bg-foreground/90"
@@ -199,10 +257,24 @@ export default function CoWorkingPage() {
               ))}
             </ul>
             <div className="mt-10">
-              <PrimaryLink href="/#contact">Apply for co-working space</PrimaryLink>
+              <PrimaryLink href="#apply">Apply for co-working space</PrimaryLink>
             </div>
           </div>
         </div>
+      </PageSection>
+
+      <PageSection id="apply" className="border-b-0">
+        <div className="max-w-2xl mb-12">
+          <SectionLabel>Apply for a co-working space</SectionLabel>
+          <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+            Tell us about your startup.
+          </h2>
+          <p className="mt-6 text-muted-foreground leading-relaxed">
+            Six quick steps—founder, startup, product, team, market, and funding details—so we can
+            match you to the right program and workspace.
+          </p>
+        </div>
+        <ApplicationForm />
       </PageSection>
     </PageShell>
   );

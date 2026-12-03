@@ -25,6 +25,8 @@ const sectors = [
   "Transportation",
   "Urban",
   "Water Quality",
+  "GITF",
+  "Industries",
 ];
 
 const datasets = [

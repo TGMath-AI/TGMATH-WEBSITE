@@ -9,6 +9,8 @@ const navLinks = [
   { name: "Programs", href: "/programs" },
   { name: "Platforms", href: "/platforms" },
   { name: "Resources", href: "/resources/impact-stories" },
+  { name: "Events", href: "/events" },
+  { name: "Marketplace", href: "/marketplace" },
   { name: "Workspace", href: "/co-working" },
 ];
 

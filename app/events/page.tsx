@@ -6,7 +6,10 @@ import {
   PageSection,
   SectionLabel,
   PrimaryLink,
+  OutlineLink,
 } from "@/components/pages/page-shell";
+import { EventsCalendar } from "@/components/events/events-calendar";
+import { PastEventsCarousel } from "@/components/events/past-events-carousel";
 
 export const metadata: Metadata = {
   title: "Events — MATH at T-Hub",
@@ -31,48 +34,54 @@ export default function EventsPage() {
           </>
         }
         lead="Discover upcoming events, workshops, networking sessions, startup showcases, and ecosystem programs."
+        actions={<PrimaryLink href="/#contact">Host an Event</PrimaryLink>}
       />
 
       <PageSection>
-        <div className="grid gap-px bg-foreground/10 md:grid-cols-2">
-          <div className="bg-background p-10 lg:p-12">
-            <SectionLabel>Upcoming</SectionLabel>
-            <h2 className="font-display text-3xl mb-4">Events calendar</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              Workshops, networking sessions, startup showcases, and ecosystem programs—announced as
-              they are scheduled. Check back for upcoming dates.
-            </p>
+        <div className="max-w-2xl mb-12">
+          <SectionLabel>Our Events</SectionLabel>
+          <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+            What&apos;s on the calendar.
+          </h2>
+        </div>
+        <EventsCalendar />
+      </PageSection>
+
+      <PageSection>
+        <div className="flex items-end justify-between flex-wrap gap-6 mb-12">
+          <div className="max-w-2xl">
+            <SectionLabel>Glimpse From The Past</SectionLabel>
+            <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+              Moments from the ecosystem.
+            </h2>
           </div>
           <a
             href="/events/gallery"
-            className="bg-background p-10 lg:p-12 group hover:bg-foreground/[0.02] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium hover:gap-3 transition-all shrink-0"
           >
-            <SectionLabel>Past events</SectionLabel>
-            <h2 className="font-display text-3xl mb-4">Highlights & recaps</h2>
-            <p className="text-muted-foreground leading-relaxed mb-6">
-              Explore highlights from previous events across the MATH and T-Hub ecosystem—summits,
-              showcases, hackathons, and galas.
-            </p>
-            <span className="inline-flex items-center gap-2 text-sm font-medium group-hover:gap-3 transition-all">
-              View the gallery
-              <ArrowUpRight className="w-4 h-4" />
-            </span>
+            View the full gallery
+            <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>
+        <PastEventsCarousel />
       </PageSection>
 
       <PageSection className="border-b-0">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div>
+            <SectionLabel>Explore our Events</SectionLabel>
             <h2 className="font-display text-3xl lg:text-4xl tracking-tight max-w-xl">
-              Host an event at T-Hub.
+              Host an event of any size at T-Hub.
             </h2>
             <p className="mt-4 text-muted-foreground max-w-xl">
-              Bring your event to life with in-house support and hands-on assistance from the T-Hub
-              team.
+              Get the best in-house help and hands-on support from the T-Hub team, from planning
+              through to the day itself.
             </p>
+            <div className="mt-8 flex gap-4">
+              <PrimaryLink href="/#contact">Host an Event</PrimaryLink>
+              <OutlineLink href="/events/gallery">Past events</OutlineLink>
+            </div>
           </div>
-          <PrimaryLink href="/#contact">Host an event</PrimaryLink>
         </div>
       </PageSection>
     </PageShell>

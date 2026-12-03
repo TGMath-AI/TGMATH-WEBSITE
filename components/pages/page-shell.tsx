@@ -68,12 +68,14 @@ export function PageHero({
 export function PageSection({
   children,
   className = "",
+  id,
 }: {
   children: ReactNode;
   className?: string;
+  id?: string;
 }) {
   return (
-    <section className={`relative py-20 lg:py-28 border-b border-foreground/10 ${className}`}>
+    <section id={id} className={`relative py-20 lg:py-28 border-b border-foreground/10 ${className}`}>
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">{children}</div>
     </section>
   );
