@@ -2,14 +2,16 @@
 
 const partners = [
   { name: "Google", logo: "/partners/google.png" },
-  { name: "NVIDIA", logo: "/partners/nvidia.png" },
   { name: "AWS", logo: "/partners/aws.png" },
   { name: "USM", logo: "/partners/usm.png" },
-  { name: "TriNet", logo: "/partners/trinet.png" },
   { name: "Microsoft Azure", logo: "/partners/microsoft-azure.png" },
-  { name: "PC Solutions", logo: "/partners/pc-solutions.png" },
-  { name: "Digital Labs", logo: "/partners/digital-labs.png" },
+  { name: "Patil Group of Companies", logo: "/partners/patil-group.png" },
+  { name: "Pi", logo: "/partners/pi.png" },
 ];
+
+// Repeated enough times that one strip comfortably spans any viewport,
+// so the marquee flows continuously instead of showing a visible seam.
+const partnersStrip = [...partners, ...partners, ...partners, ...partners];
 
 export function PartnersSection() {
   return (
@@ -29,18 +31,18 @@ export function PartnersSection() {
 
       {/* Full-width logo marquee */}
       <div className="w-full">
-        <div className="flex gap-6 marquee">
+        <div className="flex gap-10 lg:gap-16 marquee">
           {[...Array(2)].map((_, setIdx) => (
-            <div key={setIdx} className="flex gap-6 shrink-0">
-              {partners.map((partner) => (
+            <div key={setIdx} className="flex items-center gap-14 lg:gap-20 shrink-0">
+              {partnersStrip.map((partner, i) => (
                 <div
-                  key={`${setIdx}-${partner.name}`}
-                  className="shrink-0 w-44 h-24 flex items-center justify-center border border-foreground/10 bg-background hover:border-foreground/30 transition-colors duration-300"
+                  key={`${setIdx}-${i}`}
+                  className="shrink-0 h-16 lg:h-20 flex items-center justify-center"
                 >
                   <img
                     src={partner.logo}
                     alt={partner.name}
-                    className="max-w-[70%] max-h-[50%] object-contain opacity-80 hover:opacity-100 transition-opacity"
+                    className="h-full w-auto object-contain drop-shadow-lg opacity-90 hover:opacity-100 hover:drop-shadow-2xl hover:scale-105 transition-all duration-300"
                   />
                 </div>
               ))}

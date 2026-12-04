@@ -130,7 +130,7 @@ export function DevelopersSection() {
             </p>
             
             {/* Features */}
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {features.map((feature, index) => (
                 <div
                   key={feature.title}
@@ -188,7 +188,7 @@ export function DevelopersSection() {
               </div>
               
               {/* Code content */}
-              <div className="p-8 font-mono text-sm bg-foreground/[0.01] min-h-[220px]">
+              <div className="p-8 font-mono text-sm bg-foreground/[0.01] min-h-[220px] overflow-x-auto">
                 <pre className="text-foreground/80">
                   {codeExamples[activeTab].code.split('\n').map((line, lineIndex) => (
                     <div 

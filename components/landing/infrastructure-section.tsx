@@ -61,7 +61,7 @@ export function InfrastructureSection() {
             </p>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
               <div>
                 <div className="text-4xl lg:text-5xl font-display mb-2">$2M+</div>
                 <div className="text-sm text-muted-foreground">Cloud credits</div>

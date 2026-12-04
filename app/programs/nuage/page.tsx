@@ -9,6 +9,7 @@ import {
   OutlineLink,
   FeatureGrid,
 } from "@/components/pages/page-shell";
+import { ApplicationForm } from "@/components/co-working/application-form";
 
 export const metadata: Metadata = {
   title: "MATH Nuage — Virtual Incubation for AI Startups",
@@ -120,7 +121,7 @@ export default function NuagePage() {
           </>
         }
         lead="MATH Nuage provides a virtual incubation platform for entrepreneurs building machine learning, artificial intelligence, and deep-tech solutions. Access guidance, resources, and ecosystem connections to help your startup progress."
-        actions={<PrimaryLink href="/#contact">Apply now</PrimaryLink>}
+        actions={<PrimaryLink href="#apply">Apply now</PrimaryLink>}
       />
 
       <PageSection>
@@ -202,15 +203,20 @@ export default function NuagePage() {
         </p>
       </PageSection>
 
-      <PageSection className="border-b-0">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-          <h2 className="font-display text-3xl lg:text-4xl tracking-tight max-w-xl">
-            Ready to incubate, virtually?
+      <PageSection id="apply" className="border-b-0">
+        <div className="max-w-2xl mb-12">
+          <SectionLabel>Apply to MATH Nuage</SectionLabel>
+          <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+            Tell us about your startup.
           </h2>
-          <div className="flex gap-4">
-            <PrimaryLink href="/#contact">Apply now</PrimaryLink>
-            <OutlineLink href="/programs">All programs</OutlineLink>
-          </div>
+          <p className="mt-6 text-muted-foreground leading-relaxed">
+            Six quick steps—founder, startup, product, team, market, and funding details—so the
+            selection committee can review your application for virtual incubation.
+          </p>
+        </div>
+        <ApplicationForm defaultProgram="Virtual Incubation" />
+        <div className="mt-12">
+          <OutlineLink href="/programs">All programs</OutlineLink>
         </div>
       </PageSection>
     </PageShell>

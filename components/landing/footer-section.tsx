@@ -2,32 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { AnimatedWave } from "./animated-wave";
-
-const footerLinks = {
-  About: [
-    { name: "About MATH", href: "/about" },
-    { name: "Team", href: "/team" },
-    { name: "Events", href: "/events" },
-    { name: "FAQs", href: "/faqs" },
-  ],
-  Programs: [
-    { name: "MATH Nuage", href: "/programs/nuage" },
-    { name: "AI Masterclass", href: "/programs/ai-masterclass" },
-    { name: "Corporate Innovation", href: "/programs/corporate-innovation" },
-  ],
-  Platforms: [
-    { name: "AI Career Finder", href: "/platforms/ai-career-finder" },
-    { name: "CaseLab (Beta)", href: "/platforms/caselab" },
-    { name: "Data Lake", href: "/platforms/data-lake" },
-  ],
-  Resources: [
-    { name: "Blog", href: "/resources/blog" },
-    { name: "Impact Stories", href: "/resources/impact-stories" },
-    { name: "Event Gallery", href: "/events/gallery" },
-    { name: "Startup Directory", href: "/marketplace" },
-    { name: "Co-working Space", href: "/co-working" },
-  ],
-};
+import { navGroups } from "./nav-data";
 
 const socialLinks = [
   { name: "LinkedIn", href: "#" },
@@ -84,7 +59,7 @@ export function FooterSection() {
             </div>
 
             {/* Link Columns */}
-            {Object.entries(footerLinks).map(([title, links]) => (
+            {navGroups.map(({ title, links }) => (
               <div key={title}>
                 <h3 className="text-sm font-medium mb-6">{title}</h3>
                 <ul className="space-y-4">
@@ -95,11 +70,6 @@ export function FooterSection() {
                         className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-2"
                       >
                         {link.name}
-                        {"badge" in link && link.badge && (
-                          <span className="text-xs px-2 py-0.5 bg-foreground text-background rounded-full">
-                            {link.badge}
-                          </span>
-                        )}
                       </a>
                     </li>
                   ))}

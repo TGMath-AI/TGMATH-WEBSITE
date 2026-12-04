@@ -17,11 +17,12 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  { title: "Plug-and-play workspace", image: "/workspace/plug-and-play.jpg" },
-  { title: "Workspaces from 1 to 25 seats", image: "/workspace/workspaces-1-25-seats.jpg" },
-  { title: "Cabin spaces", image: "/workspace/cabin-spaces.jpg" },
-  { title: "Meeting rooms & event spaces", image: "/workspace/meeting-rooms-events.jpg" },
-  { title: "Enhanced ergonomic setups", image: "/workspace/ergonomic-setups.jpg" },
+  { title: "Plug-and-play workspace", image: "/img1.webp" },
+  { title: "Workspaces from 1 to 25 seats", image: "/img2.webp" },
+  { title: "Cabin spaces", image: "/img3.webp" },
+  { title: "Meeting rooms & event spaces", image: "/img4.webp" },
+  { title: "Enhanced ergonomic setups", image: "/img5.webp" },
+  { title: "Breakout & lounge areas", image: "/img7.webp" },
 ];
 
 const plans = [
@@ -96,6 +97,26 @@ export default function CoWorkingPage() {
         }
       />
 
+      {/* Campus banner */}
+      <div className="relative aspect-[16/7] overflow-hidden border-b border-foreground/10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/img6.webp"
+          alt="Aerial night view of the T-Hub campus in Hyderabad"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 max-w-[1400px] mx-auto px-6 lg:px-12 pb-8 lg:pb-12">
+          <span className="inline-flex items-center gap-3 font-mono text-xs tracking-widest text-muted-foreground uppercase mb-3">
+            <span className="w-8 h-px bg-foreground/30" />
+            T-Hub, Hyderabad
+          </span>
+          <h2 className="font-display text-3xl lg:text-5xl tracking-tight">
+            India&apos;s largest innovation campus.
+          </h2>
+        </div>
+      </div>
+
       <PageSection>
         <div className="max-w-2xl mb-12">
           <SectionLabel>Workspace features</SectionLabel>
@@ -153,8 +174,8 @@ export default function CoWorkingPage() {
           <div className="aspect-[4/3] overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/workspace/vibrant-community.jpg"
-              alt="A vibrant community lounge at T-Hub"
+              src="/img9.jpeg"
+              alt="Startup community members at T-Hub"
               className="w-full h-full object-cover"
             />
           </div>
@@ -162,27 +183,17 @@ export default function CoWorkingPage() {
       </PageSection>
 
       <PageSection>
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-12">
-          <div>
-            <SectionLabel>Flexible plans</SectionLabel>
-            <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
-              Scalable, flexible plans.
-            </h2>
-            <p className="mt-6 text-muted-foreground leading-relaxed">
-              Choose from a range of scalable, flexible plans and manage your operational expenses
-              better. No hidden costs or surprises—get all the exclusive benefits at no additional
-              cost. No need for long term commitment; get 24/7 access to the facility for as long as
-              you need it.
-            </p>
-          </div>
-          <div className="aspect-[4/3] overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/workspace/scalable-flexible.jpg"
-              alt="Flexible workspace seating at T-Hub"
-              className="w-full h-full object-cover"
-            />
-          </div>
+        <div className="max-w-2xl mb-12">
+          <SectionLabel>Flexible plans</SectionLabel>
+          <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+            Scalable, flexible plans.
+          </h2>
+          <p className="mt-6 text-muted-foreground leading-relaxed">
+            Choose from a range of scalable, flexible plans and manage your operational expenses
+            better. No hidden costs or surprises—get all the exclusive benefits at no additional
+            cost. No need for long term commitment; get 24/7 access to the facility for as long as
+            you need it.
+          </p>
         </div>
 
         <div className="grid gap-px bg-foreground/10 md:grid-cols-2 lg:grid-cols-4">

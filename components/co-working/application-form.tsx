@@ -292,9 +292,15 @@ function Slider({ value, onChange }: { value: number; onChange: (v: number) => v
   );
 }
 
-export function ApplicationForm() {
+export function ApplicationForm({
+  defaultProgram = "T-Hub Space",
+  programOptions = ["T-Hub Space", "Virtual Incubation"],
+}: {
+  defaultProgram?: string;
+  programOptions?: string[];
+}) {
   const [step, setStep] = useState(0);
-  const [data, setData] = useState<FormData>(initialData);
+  const [data, setData] = useState<FormData>({ ...initialData, program: defaultProgram });
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -391,10 +397,10 @@ export function ApplicationForm() {
         {step === 0 && (
           <>
             <Field label="Program" required>
-              <Select value={data.program} onChange={(v) => set("program", v)} options={["T-Hub Space", "Virtual Incubation"]} />
+              <Select value={data.program} onChange={(v) => set("program", v)} options={programOptions} />
             </Field>
             <Field label="Founder Name" required>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <TextInput value={data.founderFirstName} onChange={(v) => set("founderFirstName", v)} placeholder="First Name" />
                   {errors.founderFirstName && <p className="text-xs text-red-500 mt-1">Required</p>}
