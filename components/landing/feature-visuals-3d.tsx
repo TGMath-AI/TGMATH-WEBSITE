@@ -5,8 +5,8 @@ import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Float, Line, RoundedBox, Trail } from "@react-three/drei";
 
-const INK = "#1c1a17";
-const INK_SOFT = "#3a362f";
+const INK = "#00085f";
+const INK_SOFT = "#2d3a8c";
 const PAPER = "#f6f3ee";
 
 function SceneLights() {
