@@ -41,7 +41,7 @@ export const navGroups = [
 ];
 
 export const navTabs = [
-  { name: "In the News", href: "/media" },
   { name: "Co-working Space", href: "/co-working" },
+  { name: "In the News", href: "/media" },
   { name: "Tenders", href: "/tenders" },
 ];
