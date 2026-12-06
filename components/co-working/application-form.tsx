@@ -303,6 +303,8 @@ export function ApplicationForm({
   const [data, setData] = useState<FormData>({ ...initialData, program: defaultProgram });
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const set = <K extends keyof FormData>(key: K, value: FormData[K]) => {
     setData((prev) => ({ ...prev, [key]: value }));
@@ -331,10 +333,27 @@ export function ApplicationForm({
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (!validateStep()) return;
     if (step === steps.length - 1) {
-      setSubmitted(true);
+      setSubmitting(true);
+      setSubmitError("");
+      try {
+        const res = await fetch("/api/apply", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          throw new Error(body.error || "Failed to submit application.");
+        }
+        setSubmitted(true);
+      } catch (err) {
+        setSubmitError(err instanceof Error ? err.message : "Failed to submit application.");
+      } finally {
+        setSubmitting(false);
+      }
     } else {
       setStep((s) => Math.min(s + 1, steps.length - 1));
     }
@@ -556,25 +575,30 @@ export function ApplicationForm({
       </div>
 
       {/* Footer actions */}
-      <div className="flex items-center justify-between px-6 lg:px-10 py-8 border-t border-foreground/10">
-        <div className="flex items-center gap-3">
-          {step > 0 && (
-            <button
-              type="button"
-              onClick={handleBack}
-              className="px-6 py-3 text-sm font-medium border border-foreground/20 hover:border-foreground/40 hover:bg-foreground/5 transition-colors"
-            >
-              Back
-            </button>
-          )}
+      <div className="px-6 lg:px-10 py-8 border-t border-foreground/10">
+        {submitError && <p className="text-sm text-red-500 mb-4">{submitError}</p>}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            {step > 0 && (
+              <button
+                type="button"
+                onClick={handleBack}
+                disabled={submitting}
+                className="px-6 py-3 text-sm font-medium border border-foreground/20 hover:border-foreground/40 hover:bg-foreground/5 transition-colors disabled:opacity-50"
+              >
+                Back
+              </button>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={handleNext}
+            disabled={submitting}
+            className="px-8 py-3 text-sm font-medium bg-foreground text-background hover:bg-foreground/90 transition-colors disabled:opacity-50"
+          >
+            {submitting ? "Submitting…" : step === steps.length - 1 ? "Submit" : "Next"}
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={handleNext}
-          className="px-8 py-3 text-sm font-medium bg-foreground text-background hover:bg-foreground/90 transition-colors"
-        >
-          {step === steps.length - 1 ? "Submit" : "Next"}
-        </button>
       </div>
     </div>
   );

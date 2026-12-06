@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 659 >> stream
+BT
+/F1 16 Tf
+50 750 Td
+(Tender Notice: MATH/TND/2026/01) Tj
+/F1 11 Tf
+0 -28 Td
+(TG MATH AI Centre of Excellence - Procurement Notice) Tj
+0 -18 Td
+(Title: Supply & Installation of GPU Compute Infrastructure) Tj
+0 -18 Td
+(Published: 15 Nov 2026 | Closing Date: 20 Dec 2026) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(Scope of Work:) Tj
+0 -18 Td
+(Supply, installation, commissioning, and 3-year AMC of enterprise GPU) Tj
+0 -18 Td
+(compute nodes and high-speed interconnect at T-Hub, Hyderabad.) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(Submission: Submit sealed technical and financial bids to) Tj
+0 -18 Td
+(procurement@mat-hub.ai / TG MATH Office, T-Hub Phase 2, Hyderabad.) Tj
+0 -18 Td
+ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000951 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1021
+%%EOF

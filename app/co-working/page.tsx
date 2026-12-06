@@ -101,7 +101,7 @@ export default function CoWorkingPage() {
       <div className="relative aspect-[16/7] overflow-hidden border-b border-foreground/10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/img6.webp"
+          src="/img6.jpg"
           alt="Aerial night view of the T-Hub campus in Hyderabad"
           className="w-full h-full object-cover"
         />

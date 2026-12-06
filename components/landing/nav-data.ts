@@ -4,7 +4,7 @@ export const navGroups = [
     href: "/about",
     links: [
       { name: "About MATH", href: "/about" },
-      { name: "Team", href: "/team" },
+      { name: "Board of Directors", href: "/board-of-directors" },
       { name: "Events", href: "/events" },
       { name: "FAQs", href: "/faqs" },
     ],
@@ -36,7 +36,12 @@ export const navGroups = [
       { name: "Event Gallery", href: "/events/gallery" },
       { name: "Startup Directory", href: "/marketplace" },
       { name: "Co-working Space", href: "/co-working" },
-      { name: "Tenders", href: "/tenders" },
     ],
   },
+];
+
+export const navTabs = [
+  { name: "In the News", href: "/media" },
+  { name: "Careers", href: "/careers" },
+  { name: "Tenders", href: "/tenders" },
 ];

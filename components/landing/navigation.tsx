@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { DepartmentBanner } from "@/components/landing/department-banner";
-import { navGroups } from "@/components/landing/nav-data";
+import { navGroups, navTabs } from "@/components/landing/nav-data";
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -59,7 +59,7 @@ export function Navigation() {
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden md:flex items-center gap-6 lg:gap-8">
             {navGroups.map((group) => (
               <div
                 key={group.title}
@@ -100,6 +100,16 @@ export function Navigation() {
                   </div>
                 </div>
               </div>
+            ))}
+            {navTabs.map((tab) => (
+              <a
+                key={tab.name}
+                href={tab.href}
+                className="text-sm text-foreground/70 hover:text-foreground transition-colors duration-300 relative group py-2 whitespace-nowrap"
+              >
+                {tab.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-px bg-foreground transition-all duration-300 group-hover:w-full" />
+              </a>
             ))}
           </div>
 
@@ -189,6 +199,16 @@ export function Navigation() {
                   </div>
                 </div>
               </div>
+            ))}
+            {navTabs.map((tab) => (
+              <a
+                key={tab.name}
+                href={tab.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-3xl sm:text-4xl font-display text-foreground hover:text-muted-foreground transition-colors"
+              >
+                {tab.name}
+              </a>
             ))}
           </div>
           

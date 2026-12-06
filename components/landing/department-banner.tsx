@@ -12,9 +12,9 @@ export function DepartmentBanner() {
 
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/planning-black.png"
+            src="/brand/planning-color.png"
             alt="Department of Planning, Government of Telangana"
-            className="h-10 lg:h-14 w-auto opacity-90 hover:opacity-100 transition-opacity"
+            className="h-10 lg:h-14 w-auto"
           />
 
           <div className="flex flex-col items-center gap-1">

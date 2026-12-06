@@ -7,7 +7,7 @@ import { navGroups } from "./nav-data";
 const socialLinks = [
   { name: "LinkedIn", href: "#" },
   { name: "X", href: "#" },
-  { name: "Email", href: "mailto:contact@mat-hub.ai" },
+  { name: "Email", href: "mailto:Reachus@tgmath.org" },
 ];
 
 export function FooterSection() {
@@ -30,16 +30,18 @@ export function FooterSection() {
               </a>
 
               <p className="text-muted-foreground leading-relaxed mb-6 max-w-xs">
-                An AI-focused Centre of Excellence at T-Hub, supported by the Department
-                of Science and Technology, Government of India.
+                TG MATH AI Centre of Excellence is a not-for-profit company incorporated
+                under Section 8 of the Companies Act, 2013, established by the Government
+                of Telangana under the Planning Department, supported by DST, GoI (NIDHI
+                programme).
               </p>
 
               <p className="text-sm text-muted-foreground leading-relaxed mb-8 max-w-xs">
                 T-Hub, 7th Floor, Plot No. 1/C, Sy No. 83/1, Raidurgam, Knowledge City,
                 Serilingampally, Hyderabad, Telangana 500081, India.
                 <br />
-                <a href="mailto:contact@mat-hub.ai" className="hover:text-foreground transition-colors">
-                  contact@mat-hub.ai
+                <a href="mailto:Reachus@tgmath.org" className="hover:text-foreground transition-colors">
+                  Reachus@tgmath.org
                 </a>
               </p>
 
@@ -82,7 +84,7 @@ export function FooterSection() {
         {/* Bottom Bar */}
         <div className="py-8 border-t border-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            © 2026 T-Hub. All rights reserved.
+            @2026 TGMATH All rights reserved
           </p>
 
           <div className="flex items-center gap-4 text-sm text-muted-foreground">

@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 import { AnimatedSphere } from "./animated-sphere";
 
 const words = ["inspire", "build", "collaborate", "scale"];
@@ -102,41 +100,18 @@ export function HeroSection() {
         </div>
         
         {/* Description */}
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-end">
-          <p 
-            className={`text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-xl transition-all duration-700 delay-200 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            MATH is an AI-focused Centre of Excellence at T-Hub, supported by the
-            Department of Science and Technology, Government of India. We empower
-            AI-first startups, enable collaboration, and accelerate AI adoption
-            across industries.
-          </p>
-          
-          {/* CTAs */}
-          <div 
-            className={`flex flex-col sm:flex-row items-start gap-4 transition-all duration-700 delay-300 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            <Button
-              size="lg"
-              className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group"
-            >
-              Explore MATH
-              <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="h-14 px-8 text-base rounded-full border-foreground/20 hover:bg-foreground/5"
-            >
-              Contact Us
-            </Button>
-          </div>
-        </div>
-        
+        <p
+          className={`text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-2xl transition-all duration-700 delay-200 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+        >
+          TG MATH AI Centre of Excellence is a not-for-profit company incorporated
+          under Section 8 of the Companies Act, 2013, established by the Government
+          of Telangana under the Planning Department, supported by DST, GoI (NIDHI
+          programme). We empower AI-first startups, enable collaboration, and
+          accelerate AI adoption across industries.
+        </p>
+
       </div>
       
       {/* Stats marquee - full width outside container */}

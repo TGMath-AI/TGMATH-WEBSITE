@@ -21,6 +21,7 @@ const events = [
     kind: "Flagship",
     blurb:
       "A gathering of founders, mentors, and partners across the MATH Centre of Excellence to learn, connect, and celebrate the AI/ML community.",
+    image: "/mathademia-2024.jpeg",
   },
   {
     name: "MATH Innovation Gala 2024",
@@ -28,6 +29,7 @@ const events = [
     kind: "Gala",
     blurb:
       "An evening recognising standout startups, mentors, and milestones from across the MATH ecosystem.",
+    image: "/math-innovation-gala-2024.jpeg",
   },
   {
     name: "Global AI Summit 2024",
@@ -35,34 +37,7 @@ const events = [
     kind: "Summit",
     blurb:
       "Conversations with practitioners and leaders on where AI is heading and how the ecosystem can build for it.",
-  },
-  {
-    name: "Startup Showcase",
-    year: "2024",
-    kind: "Showcase",
-    blurb:
-      "Portfolio startups presenting their products and progress to peers, mentors, and prospective partners.",
-  },
-  {
-    name: "Pitch Games",
-    year: "2024",
-    kind: "Pitch",
-    blurb:
-      "A high-energy pitch format where founders sharpen their story in front of a live audience and panel.",
-  },
-  {
-    name: "MATHack 2.0",
-    year: "2024",
-    kind: "Hackathon",
-    blurb:
-      "A hands-on hackathon bringing builders together to prototype AI solutions against real-world problem statements.",
-  },
-  {
-    name: "AI Healthcare Summit 2025",
-    year: "2025",
-    kind: "Summit",
-    blurb:
-      "A focused look at how AI is reshaping diagnostics, care delivery, and health systems—bringing together founders and domain experts.",
+    image: "/global-ai-summit-2024.jpeg",
   },
 ];
 
@@ -103,10 +78,13 @@ export default function EventGalleryPage() {
         <div className="grid gap-px bg-foreground/10 md:grid-cols-2 lg:grid-cols-3">
           {events.map((ev) => (
             <div key={ev.name} className="bg-background p-8 lg:p-10 flex flex-col group">
-              <div className="aspect-[4/3] mb-6 border border-foreground/10 bg-foreground/[0.03] flex items-center justify-center overflow-hidden">
-                <span className="font-display text-6xl text-foreground/10 group-hover:text-foreground/20 transition-colors">
-                  {ev.year}
-                </span>
+              <div className="aspect-[4/3] mb-6 border border-foreground/10 bg-foreground/[0.03] overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={ev.image}
+                  alt={ev.name}
+                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                />
               </div>
               <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground mb-3">
                 {ev.kind} · {ev.year}
