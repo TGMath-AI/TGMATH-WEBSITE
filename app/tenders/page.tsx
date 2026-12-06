@@ -11,13 +11,13 @@ import { TendersDirectory } from "@/components/tenders/tenders-directory";
 export const metadata: Metadata = {
   title: "Tenders — TG MATH AI Centre of Excellence",
   description:
-    "Active and previous tenders, RFPs, and procurement notices issued by TG MATH AI Centre of Excellence. View tender details and download official PDF documents.",
+    "Tenders and procurement notices issued by TG MATH AI Centre of Excellence. View tender details and download supporting documents.",
 };
 
 const process = [
-  "View tender details and download the tender notice and annexure PDFs from the listing below.",
-  "Prepare your technical and financial bids as per the stated format.",
-  "Submit bids before the closing date via the email or address specified in the tender document.",
+  "View tender details and download the supporting documents from the listing below.",
+  "Prepare your technical and financial bids as per the stated requirements.",
+  "Submit bids via the email or address specified in the tender description.",
   "Shortlisted bidders will be contacted for clarifications or presentations.",
 ];
 
@@ -37,7 +37,7 @@ export default function TendersPage() {
             procurement notices.
           </>
         }
-        lead="TG MATH AI Centre of Excellence periodically invites bids for infrastructure, services, and partnerships. Browse active and previous tenders, view tender details, and download official PDF documents below."
+        lead="TG MATH AI Centre of Excellence periodically invites bids for infrastructure, services, and partnerships. Browse published tenders, view details, and download supporting documents below."
         actions={<PrimaryLink href="/#contact">Contact procurement team</PrimaryLink>}
       />
 
