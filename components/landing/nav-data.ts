@@ -23,6 +23,7 @@ export const navGroups = [
     href: "/platforms",
     links: [
       { name: "AI Career Finder", href: "/platforms/ai-career-finder" },
+      { name: "Careers", href: "/careers" },
       { name: "CaseLab (Beta)", href: "/platforms/caselab" },
       { name: "Data Lake", href: "/platforms/data-lake" },
     ],
@@ -35,13 +36,12 @@ export const navGroups = [
       { name: "Impact Stories", href: "/resources/impact-stories" },
       { name: "Event Gallery", href: "/events/gallery" },
       { name: "Startup Directory", href: "/marketplace" },
-      { name: "Co-working Space", href: "/co-working" },
     ],
   },
 ];
 
 export const navTabs = [
   { name: "In the News", href: "/media" },
-  { name: "Careers", href: "/careers" },
+  { name: "Co-working Space", href: "/co-working" },
   { name: "Tenders", href: "/tenders" },
 ];
