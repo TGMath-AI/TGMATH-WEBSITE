@@ -32,80 +32,82 @@ const categories: MediaCategory[] = [
 
 const mediaItems: MediaItem[] = [
   {
-    id: "the-hindu-tg-math-launch",
-    title: "Telangana & DST Inaugurate TG MATH AI Centre of Excellence at T-Hub",
+    id: "siasat-ai-saksham-launch",
+    title: "Telangana launches 'AI Saksham' to train govt employees in AI",
+    publication: "The Siasat Daily",
+    category: "Newspaper Articles",
+    date: "28 Oct 2026",
+    summary:
+      "Telangana Deputy Chief Minister Mallu Bhatti Vikramarka launched the AI Saksham capacity-building initiative, run by TG MATH with support from the Planning Department, to train state government employees in responsible AI adoption.",
+    excerpt:
+      "Inaugurated at MCR HRD Institute in Hyderabad, AI Saksham equips government staff with practical AI skills for drafting reports, analyzing data, tracking public expenditure, and accelerating citizen grievance resolution while upholding strict data security guardrails.",
+    image: "/ai-saksham.jpeg",
+    url: "https://www.siasat.com/telangana-launches-ai-saksham-to-train-govt-employees-in-ai-3566251/",
+  },
+  {
+    id: "math-roadshow-ai-healthcare",
+    title: "AI Will Not Replace People in Healthcare — Making Healthcare AI Work in the Real World",
+    publication: "TG MATH · LinkedIn",
+    category: "Media Mentions",
+    date: "2026",
+    summary:
+      "At the MATH Roadshow in collaboration with HyderabadMavericks and Global HealthX, leaders explored the diagnostics gap, clinical decision-making, mental health access, and drug discovery.",
+    excerpt:
+      "Healthcare professionals who know how to work with AI will help define the future of healthcare. CognitiveBotics (Udaya Dintyala) and Healix Engage (Varun Mallapragada) presented practical innovations, alongside panellists Kinjal Saxena, Sarvesh Singh, Dr Sonali Chaturvedi, and Amol Kodag, moderated by Pooja Vidyashankar.",
+    image: "/healthcare.jpeg",
+    url: "https://lnkd.in/gq-hi3TM",
+  },
+  {
+    id: "the-hindu-global-ai-summit",
+    title: "Hyderabad to host Global AI Summit; MATH Centre of Excellence highlighted",
     publication: "The Hindu",
     category: "Newspaper Articles",
-    date: "14 Mar 2025",
+    date: "08 Mar 2024",
     summary:
-      "The Government of Telangana and the Department of Science and Technology (GoI) launched TG MATH at T-Hub to accelerate AI/ML startups and deep-tech talent across India.",
+      "Coverage of Telangana's AI ecosystem roadmap and the inauguration of the Machine Learning & AI Technology Hub (MATH) at T-Hub.",
     excerpt:
-      "Backed by the Planning Department, Government of Telangana, and DST under the NIDHI programme, TG MATH AI Centre of Excellence provides high-performance GPU compute, curated data lakes, and enterprise market access for early-stage AI founders.",
-    image: "/events/stage-keynote.jpg",
-    url: "#article",
+      "The initiative brings together government, academia including IIIT Hyderabad and IIT Hyderabad, and startups to build cross-domain AI solutions and strengthen Telangana's AI infrastructure.",
+    image: "/global-ai-summit.jpg",
+    url: "https://www.thehindu.com/news/cities/Hyderabad/hyderabad-to-host-global-ai-summit-in-july/article67925643.ece",
   },
   {
-    id: "economic-times-nuage-cohort",
-    title: "TG MATH Announces New Cohort Under MATH Nuage Acceleration Programme",
-    publication: "The Economic Times",
-    category: "Press Coverage",
-    date: "22 Aug 2025",
-    summary:
-      "Over 25 AI-first startups selected for cloud credits, mentorship, and investor readiness through TG MATH's flagship acceleration track.",
-    excerpt:
-      "Selected startups receive access to over $2M+ in partner cloud infrastructure, domain mentorship from industry practitioners, and direct introductions to institutional venture funds.",
-    image: "/events/conference-panel.jpg",
-    url: "#article",
-  },
-  {
-    id: "yourstory-ai-ecosystem-hyderabad",
-    title: "How TG MATH Is Turning Hyderabad Into India's Applied AI Launchpad",
-    publication: "YourStory",
-    category: "News Publications",
-    date: "10 Nov 2025",
-    summary:
-      "An inside look at how TG MATH's CaseLab, AI Career Finder, and Data Lake initiatives are bridging research and commercial AI deployment.",
-    excerpt:
-      "From healthcare diagnostics to mobility and agri-tech, startups incubated at TG MATH are deploying production AI models built on sovereign compute and curated public datasets.",
-    image: "/events/awards-backdrop.jpg",
-    url: "#article",
-  },
-  {
-    id: "telangana-today-ai-healthcare",
-    title: "AI Healthcare Summit 2025 Spotlights Clinical AI Startups at TG MATH",
+    id: "telangana-today-mathack-2",
+    title: "MATH, DST & T-Hub announce MATHack 2.0 in Hyderabad",
     publication: "Telangana Today",
-    category: "Newspaper Articles",
-    date: "19 Jan 2026",
-    summary:
-      "Founders, hospital networks, and policymakers convened at T-Hub to chart responsible clinical AI adoption across Telangana.",
-    excerpt:
-      "The summit featured live demonstrations of diagnostic imaging, triage automation, and multilingual patient engagement tools developed by TG MATH cohort startups.",
-    image: "/events/award-ceremony.jpg",
-    url: "#article",
-  },
-  {
-    id: "inc42-gpu-compute-access",
-    title: "Addressing the GPU Bottleneck: TG MATH Expands Compute Access for Startups",
-    publication: "Inc42",
-    category: "Media Mentions",
-    date: "04 Apr 2026",
-    summary:
-      "TG MATH partners with hyperscalers and domestic data-centre providers to subsidise GPU training clusters for seed-stage AI teams.",
-    excerpt:
-      "By pooling compute grants from AWS, Google Cloud, Microsoft Azure, and domestic GPU infrastructure partners, TG MATH lowers the capital barrier for foundational and fine-tuned model builders.",
-    url: "#article",
-  },
-  {
-    id: "deccan-chronicle-mathack",
-    title: "MATHack Brings 400+ AI Engineers Together to Solve Public-Sector Challenges",
-    publication: "Deccan Chronicle",
     category: "Press Coverage",
-    date: "18 Sep 2026",
+    date: "2024",
     summary:
-      "Builders prototyped AI solutions for urban mobility, water management, and citizen grievance redressal during the 48-hour hackathon.",
+      "MATH, in partnership with DST and T-Hub, announced MATHack 2.0—a 36-hour AI-focused hackathon bringing builders together ahead of the Global AI Innovation Summit.",
     excerpt:
-      "Winning teams earned direct entry into TG MATH's pre-incubation track along with mentorship from government department leads and cloud credits.",
-    url: "#article",
+      "Participants built generative AI and machine learning prototypes addressing real-world public-sector and industry problem statements.",
+    image: "/events/conference-panel.jpg",
+    url: "https://telanganatoday.com/math-dst-t-hub-announces-mathack-2-0-in-hyderabad",
+  },
+  {
+    id: "telangana-today-splink-pro",
+    title: "MATH at T-Hub launches Splink Pro, India's first AI-led wellbeing platform",
+    publication: "Telangana Today",
+    category: "News Publications",
+    date: "2024",
+    summary:
+      "MATH hosted the launch of Splink Pro, an AI-driven human performance and wellbeing platform combining cognition, nutrition, and movement insights.",
+    excerpt:
+      "The platform delivers personalized assessments targeting learning, focus, and fitness, showcasing applied AI innovation emerging from the MATH ecosystem.",
+    image: "/events/awards-backdrop.jpg",
+    url: "https://telanganatoday.com/math-at-t-hub-launches-splink-pro-indias-first-ai-led-wellbeing-platform",
+  },
+  {
+    id: "nie-worlds-largest-hackathon",
+    title: "World's largest hackathon in Hyderabad's T-Hub: Over 2,000 take part",
+    publication: "The New Indian Express",
+    category: "Press Coverage",
+    date: "07 Sep 2024",
+    summary:
+      "Over 2,000 AI engineers, students, and startup builders participated in the mega AI hackathon hosted at T-Hub as part of the Global AI Summit initiatives.",
+    excerpt:
+      "The event challenged teams to design and deploy scalable AI/ML applications across healthcare, urban mobility, and civic governance.",
+    image: "/mathhack.avif",
+    url: "https://www.newindianexpress.com/cities/hyderabad/2024/Sep/07/worlds-largest-hackathon-in-hyderabads-t-hub-over-2000-take-part",
   },
 ];
 
@@ -238,17 +240,30 @@ export function MediaShowcase() {
               {activeArticle.excerpt}
             </p>
 
-            <div className="flex items-center justify-between pt-6 border-t border-foreground/10">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-foreground/10">
               <span className="font-mono text-xs text-muted-foreground">
                 Featured in {activeArticle.publication}
               </span>
-              <button
-                type="button"
-                onClick={() => setActiveArticle(null)}
-                className="px-5 py-2.5 rounded-full border border-foreground/20 text-sm font-medium hover:bg-foreground/5 transition-colors"
-              >
-                Close
-              </button>
+              <div className="flex items-center gap-3">
+                {activeArticle.url.startsWith("http") && (
+                  <a
+                    href={activeArticle.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/90 transition-colors"
+                  >
+                    Read full article
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setActiveArticle(null)}
+                  className="px-5 py-2.5 rounded-full border border-foreground/20 text-sm font-medium hover:bg-foreground/5 transition-colors"
+                >
+                  Close
+                </button>
+              </div>
             </div>
           </div>
         </div>
