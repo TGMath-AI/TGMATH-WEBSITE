@@ -73,9 +73,18 @@ export function CtaSection() {
         }),
       });
 
+      const result = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        emailSent?: boolean;
+        emailError?: string | null;
+      };
+
       if (!res.ok) {
-        const err = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(err.error || "Unable to send your enquiry right now.");
+        throw new Error(result.error || "Unable to send your enquiry right now.");
+      }
+
+      if (result.emailSent === false && result.emailError) {
+        throw new Error(`Enquiry saved, but email failed: ${result.emailError}`);
       }
 
       setSubmitted(true);
