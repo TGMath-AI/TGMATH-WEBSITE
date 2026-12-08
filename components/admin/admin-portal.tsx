@@ -50,8 +50,15 @@ type ApplicationRow = {
   founder_first_name: string;
   founder_last_name: string;
   founder_email: string;
+  founder_phone?: string;
   startup_name: string;
+  startup_website?: string;
+  startup_description?: string;
+  hq_city?: string;
+  product_name?: string;
+  trl?: number;
   sector: string;
+  raised_funding?: string;
   status: string;
   created_at: string;
 };
@@ -1551,19 +1558,29 @@ export function AdminPortal() {
             ) : (
               <div className="grid gap-px bg-foreground/10">
                 {applications.map((app) => (
-                  <div
-                    key={app.id}
-                    className="bg-background p-5 flex flex-wrap items-center justify-between gap-4"
-                  >
-                    <div>
-                      <h3 className="font-display text-xl">{app.startup_name}</h3>
-                      <p className="text-xs text-muted-foreground">
-                        {app.founder_first_name} {app.founder_last_name} · {app.founder_email}
-                      </p>
+                  <div key={app.id} className="bg-background p-5 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                      <div>
+                        <h3 className="font-display text-xl">{app.startup_name}</h3>
+                        <p className="text-xs text-muted-foreground">
+                          {app.founder_first_name} {app.founder_last_name} · {app.founder_email}
+                          {app.founder_phone ? ` · ${app.founder_phone}` : ""}
+                        </p>
+                      </div>
+                      <div className="font-mono text-xs text-muted-foreground">
+                        {app.program} · {app.sector || "AI/ML"}
+                        {app.trl ? ` · TRL ${app.trl}` : ""} ·{" "}
+                        {new Date(app.created_at).toLocaleDateString()}
+                      </div>
                     </div>
-                    <div className="font-mono text-xs text-muted-foreground">
-                      {app.program} · {app.sector || "AI/ML"} ·{" "}
-                      {new Date(app.created_at).toLocaleDateString()}
+                    {app.startup_description && (
+                      <p className="text-sm text-foreground/85">{app.startup_description}</p>
+                    )}
+                    <div className="flex flex-wrap gap-4 text-xs text-muted-foreground font-mono">
+                      {app.hq_city && <span>City: {app.hq_city}</span>}
+                      {app.startup_website && <span>Web: {app.startup_website}</span>}
+                      {app.product_name && <span>Product: {app.product_name}</span>}
+                      {app.raised_funding && <span>Funding: {app.raised_funding}</span>}
                     </div>
                   </div>
                 ))}

@@ -86,7 +86,8 @@ export async function POST(request: Request) {
       process.env.APPLICATIONS_EMAIL_TO ??
       "Reachus@tgmath.org";
     const from =
-      process.env.APPLICATIONS_EMAIL_FROM ?? "TG MATH Website <onboarding@resend.dev>";
+      process.env.APPLICATIONS_EMAIL_FROM ?? "TG MATH <noreply@tgmath.org>";
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tgmath.org";
 
     try {
       const { error: mailError } = await resend.emails.send({
@@ -103,6 +104,9 @@ export async function POST(request: Request) {
             <p><strong>Topic:</strong> ${escapeHtml(topic)}</p>
             <p><strong>Message:</strong></p>
             <p style="white-space:pre-wrap;background:#f7f7f7;padding:12px;border-radius:6px;">${escapeHtml(message)}</p>
+            <p style="margin-top:20px;font-size:13px;color:#555;">
+              View all enquiries in the <a href="${siteUrl}/admin">TG MATH Admin Portal</a>.
+            </p>
           </div>
         `,
       });

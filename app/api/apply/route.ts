@@ -123,6 +123,11 @@ function buildEmailHtml(data: ApplicationPayload) {
       <table cellpadding="0" cellspacing="0">
         ${row("Raised funding", data.raisedFunding)}
       </table>
+
+      <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e5e5e5;font-size:13px;color:#555;">
+        This startup submission has been saved to the database. Review all details in the
+        <a href="${process.env.NEXT_PUBLIC_SITE_URL || "https://tgmath.org"}/admin">TG MATH Admin Portal</a>.
+      </div>
     </div>
   `;
 }
@@ -201,14 +206,14 @@ export async function POST(request: Request) {
 
   const resend = new Resend(apiKey);
   const to = process.env.APPLICATIONS_EMAIL_TO ?? "Reachus@tgmath.org";
-  const from = process.env.APPLICATIONS_EMAIL_FROM ?? "MATH Applications <onboarding@resend.dev>";
+  const from = process.env.APPLICATIONS_EMAIL_FROM ?? "TG MATH <noreply@tgmath.org>";
 
   try {
     const { error } = await resend.emails.send({
       from,
       to,
       replyTo: data.founderEmail,
-      subject: `New application — ${data.startupName} (${data.program})`,
+      subject: `Startup Submission Alert — ${data.startupName} (${data.program})`,
       html: buildEmailHtml(data),
     });
 

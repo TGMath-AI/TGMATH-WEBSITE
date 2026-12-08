@@ -9,7 +9,7 @@ export async function GET() {
 
   const { data, error } = await supabase
     .from("applications")
-    .select("id, program, founder_first_name, founder_last_name, founder_email, startup_name, sector, status, created_at")
+    .select("*")
     .order("created_at", { ascending: false })
     .limit(100);
 

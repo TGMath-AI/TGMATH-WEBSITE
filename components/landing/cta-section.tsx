@@ -32,6 +32,19 @@ export function CtaSection() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const checkHash = () => {
+      if (window.location.hash === "#contact") {
+        setSubmitted(false);
+        setErrorMsg(null);
+        setIsContactOpen(true);
+      }
+    };
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
+    return () => window.removeEventListener("hashchange", checkHash);
+  }, []);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     setMousePosition({
