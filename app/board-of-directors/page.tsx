@@ -6,6 +6,8 @@ import {
   SectionLabel,
   PrimaryLink,
 } from "@/components/pages/page-shell";
+import { getSupabaseAdmin } from "@/lib/supabase";
+import { defaultBoardMembers, type BoardMember } from "@/lib/default-data";
 
 export const metadata: Metadata = {
   title: "Board of Directors — TG MATH AI Centre of Excellence",
@@ -13,60 +15,37 @@ export const metadata: Metadata = {
     "Meet the Board of Directors guiding governance, strategy, and ecosystem impact at TG MATH AI Centre of Excellence.",
 };
 
-type BoardMember = {
-  name: string;
-  designation: string;
-  affiliation: string;
-  category: string;
-  bio: string;
-};
+export const dynamic = "force-dynamic";
 
-const boardMembers: BoardMember[] = [
-  {
-    name: "Shri Mallu Bhatti Vikramarka",
-    designation: "Chairperson — TG MATH",
-    affiliation: "Hon'ble Minister for Planning, Government of Telangana",
-    category: "Chairperson",
-    bio: "Provides strategic vision and institutional leadership as Chairperson of TG MATH AI Centre of Excellence under the Planning Department, Government of Telangana.",
-  },
-  {
-    name: "Shri Gourav Uppal, IAS",
-    designation: "Vice-Chairperson — TG MATH",
-    affiliation: "Principal Secretary / Secretary to Govt, Planning Department",
-    category: "Vice-Chairperson",
-    bio: "Oversees policy alignment, governance, and state-level AI ecosystem initiatives for TG MATH AI Centre of Excellence.",
-  },
-  {
-    name: "Shri SK Meera",
-    designation: "Director — TG MATH",
-    affiliation: "Director, Planning Department, Government of Telangana",
-    category: "Director",
-    bio: "Guides planning, programme oversight, and institutional coordination across Government of Telangana initiatives.",
-  },
-  {
-    name: "Shri Rufus Datham",
-    designation: "Director — TG MATH",
-    affiliation: "Director, Department of Economics and Statistics",
-    category: "Director",
-    bio: "Advises on data governance, public-sector statistical datasets, and evidence-driven AI initiatives at TG MATH.",
-  },
-  {
-    name: "Smt. Pooja Vidyashankar",
-    designation: "Managing Director & CEO — TG MATH",
-    affiliation: "TG MATH AI Centre of Excellence",
-    category: "Managing Director & CEO",
-    bio: "Leads executive operations, startup acceleration, GPU/compute infrastructure enablement, and partner programmes at TG MATH.",
-  },
-  {
-    name: "Representative from Department of Science & Technology (DST), Government of India",
-    designation: "Nominee Director — TG MATH",
-    affiliation: "Department of Science & Technology (DST), Government of India",
-    category: "DST, GoI",
-    bio: "Represents the Department of Science & Technology (GoI) under the NIDHI programme, guiding national incubation and innovation alignment.",
-  },
-];
+async function getBoardMembers(): Promise<BoardMember[]> {
+  const supabase = getSupabaseAdmin();
+  if (!supabase) return defaultBoardMembers;
 
-export default function BoardOfDirectorsPage() {
+  const { data, error } = await supabase
+    .from("board_members")
+    .select("*")
+    .order("display_order", { ascending: true });
+
+  if (error || !data || data.length === 0) {
+    return defaultBoardMembers;
+  }
+
+  return data.map((row) => ({
+    id: row.id,
+    name: row.name,
+    designation: row.designation,
+    affiliation: row.affiliation,
+    category: row.category,
+    bio: row.bio,
+    photo: row.photo_url || "/placeholder-user.jpg",
+    logo: row.logo_url || undefined,
+    displayOrder: row.display_order ?? 0,
+  }));
+}
+
+export default async function BoardOfDirectorsPage() {
+  const boardMembers = await getBoardMembers();
+
   return (
     <PageShell>
       <PageHero
@@ -94,20 +73,40 @@ export default function BoardOfDirectorsPage() {
           </h2>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-px bg-foreground/10 sm:grid-cols-2 lg:grid-cols-3">
           {boardMembers.map((member) => (
             <article
               key={member.name}
-              className="bg-background p-8 lg:p-10 group flex flex-col border border-foreground/10 hover:border-foreground/20 transition-colors duration-500"
+              className="bg-background p-8 lg:p-10 group flex flex-col"
             >
-              <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground mb-4">
-                {member.category}
-              </span>
+              <div className="aspect-[4/5] w-full overflow-hidden bg-foreground/[0.03] border border-foreground/10 mb-6 relative">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={member.photo}
+                  alt={member.name}
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                />
+                <span className="absolute top-3 left-3 font-mono text-[10px] tracking-widest uppercase bg-background/90 backdrop-blur-sm border border-foreground/15 px-2.5 py-1 text-foreground">
+                  {member.category}
+                </span>
+              </div>
 
-              <h3 className="font-display text-2xl leading-snug">{member.name}</h3>
-              <p className="text-sm font-medium text-foreground/80 mt-1">
-                {member.designation}
-              </p>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="font-display text-2xl leading-snug">{member.name}</h3>
+                  <p className="text-sm font-medium text-foreground/80 mt-1">
+                    {member.designation}
+                  </p>
+                </div>
+                {member.logo && (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={member.logo}
+                    alt={`${member.name} organization logo`}
+                    className="h-8 w-auto max-w-[80px] object-contain shrink-0"
+                  />
+                )}
+              </div>
               <p className="font-mono text-xs text-muted-foreground mt-2 leading-relaxed">
                 {member.affiliation}
               </p>

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { getSupabaseAdmin } from "@/lib/supabase";
 
 type ApplicationPayload = {
   program: string;
@@ -127,14 +128,6 @@ function buildEmailHtml(data: ApplicationPayload) {
 }
 
 export async function POST(request: Request) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json(
-      { error: "Email service is not configured." },
-      { status: 500 }
-    );
-  }
-
   let data: ApplicationPayload;
   try {
     data = await request.json();
@@ -149,6 +142,61 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+  }
+
+  // Persist application to Supabase if configured
+  const supabase = getSupabaseAdmin();
+  let savedToDb = false;
+  if (supabase) {
+    const { error: dbError } = await supabase.from("applications").insert({
+      program: data.program || "co-working",
+      founder_first_name: data.founderFirstName,
+      founder_last_name: data.founderLastName || "",
+      founder_email: data.founderEmail,
+      founder_phone: data.founderPhone,
+      founder_linkedin: data.founderLinkedIn || "",
+      startup_name: data.startupName,
+      startup_website: data.startupWebsite || "",
+      startup_description: data.startupDescription,
+      hq_city: data.hqCity || "",
+      incorporated: data.incorporated || "",
+      pitch_deck: data.pitchDeck || "",
+      product_name: data.productName || "",
+      product_description: data.productDescription || "",
+      core_technology: data.coreTechnology || "",
+      technology: Array.isArray(data.technology) ? data.technology : [],
+      trl: Number.isFinite(data.trl) ? data.trl : 1,
+      test_report: data.testReport || "",
+      has_ip: data.hasIp || "",
+      first_time_founder: data.firstTimeFounder || "",
+      accomplishments: data.accomplishments || "",
+      num_founders: data.numFounders || "",
+      team_size: data.teamSize || "",
+      sector: data.sector || "",
+      ideal_customer: data.idealCustomer || "",
+      use_cases: data.useCases || "",
+      business_model: Array.isArray(data.businessModel) ? data.businessModel : [],
+      num_customers: data.numCustomers || "",
+      marquee_customers: data.marqueeCustomers || "",
+      mrr: data.mrr || "",
+      annual_revenue: data.annualRevenue || "",
+      raised_funding: data.raisedFunding || "",
+    });
+    if (dbError) {
+      return NextResponse.json({ error: dbError.message }, { status: 500 });
+    }
+    savedToDb = true;
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    if (savedToDb) {
+      return NextResponse.json({ ok: true, savedToDb: true });
+    }
+    return NextResponse.json(
+      { error: "Email service and database are not configured." },
+      { status: 500 }
+    );
   }
 
   const resend = new Resend(apiKey);
@@ -168,8 +216,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: error.message }, { status: 502 });
     }
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, savedToDb });
   } catch {
+    if (savedToDb) {
+      return NextResponse.json({ ok: true, savedToDb: true, emailWarning: "Email delivery failed." });
+    }
     return NextResponse.json(
       { error: "Failed to send application email." },
       { status: 500 }

@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: 'MATH — Machine Learning & AI Technology Hub at T-Hub',
-  description: 'TG MATH AI Centre of Excellence is a not-for-profit company incorporated under Section 8 of the Companies Act, 2013, established by the Government of Telangana under the Planning Department, supported by DST, GoI (NIDHI programme).',
+  description: 'TG MATH AI Centre of Excellence is a not-for-profit company incorporated under Section 8 of the Companies Act, 2013, established by the Government of Telangana under the Planning Department, supported by DST, GoI (NIDHI initiative). We empower AI-first startups, enable collaboration, and accelerate AI adoption across industries (both public & private enterprises).',
   generator: 'v0.app',
 }
 

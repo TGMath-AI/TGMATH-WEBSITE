@@ -59,7 +59,7 @@ export default function AboutPage() {
             AI/ML brilliance.
           </>
         }
-        lead="TG MATH AI Centre of Excellence is a not-for-profit company incorporated under Section 8 of the Companies Act, 2013, established by the Government of Telangana under the Planning Department, supported by DST, GoI (NIDHI programme). We empower AI-first startups, enable collaboration, and accelerate the adoption of artificial intelligence across industries."
+        lead="TG MATH AI Centre of Excellence is a not-for-profit company incorporated under Section 8 of the Companies Act, 2013, established by the Government of Telangana under the Planning Department, supported by DST, GoI (NIDHI initiative). We empower AI-first startups, enable collaboration, and accelerate AI adoption across industries (both public & private enterprises)."
         actions={
           <>
             <PrimaryLink href="/#contact">Connect with MATH</PrimaryLink>

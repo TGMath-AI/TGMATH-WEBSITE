@@ -1,0 +1,37 @@
+import { NextResponse } from "next/server";
+import { STORAGE_BUCKETS, getSupabaseAdmin } from "@/lib/supabase";
+
+export async function POST(request: Request) {
+  const supabase = getSupabaseAdmin();
+  if (!supabase) {
+    return NextResponse.json({ error: "Supabase is not configured." }, { status: 503 });
+  }
+
+  const formData = await request.formData();
+  const file = formData.get("file");
+
+  if (!(file instanceof File)) {
+    return NextResponse.json({ error: "No image file provided." }, { status: 400 });
+  }
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const storagePath = `media/${Date.now()}-${safeName}`;
+  const buffer = Buffer.from(await file.arrayBuffer());
+
+  const { error: uploadError } = await supabase.storage
+    .from(STORAGE_BUCKETS.media)
+    .upload(storagePath, buffer, {
+      contentType: file.type || "image/jpeg",
+      upsert: false,
+    });
+
+  if (uploadError) {
+    return NextResponse.json({ error: uploadError.message }, { status: 500 });
+  }
+
+  const { data: urlData } = supabase.storage
+    .from(STORAGE_BUCKETS.media)
+    .getPublicUrl(storagePath);
+
+  return NextResponse.json({ url: urlData.publicUrl }, { status: 201 });
+}
