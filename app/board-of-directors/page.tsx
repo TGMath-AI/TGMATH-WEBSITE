@@ -67,7 +67,7 @@ export default async function BoardOfDirectorsPage() {
             TG MATH AI Centre of Excellence is governed by a distinguished Board representing the
             Government of Telangana, the Department of Science and Technology (GoI), academia, and
             the innovation ecosystem.
-            <span className="block mt-4 font-mono text-xs tracking-wider uppercase text-foreground/80">
+            <span className="block mt-4 font-mono text-sm lg:text-base font-semibold tracking-wider uppercase text-foreground">
               Constituted in accordance with the Government of Telangana&apos;s G.O.Rt.No.275.
             </span>
           </>
