@@ -20,9 +20,8 @@ const features = [
   { title: "Plug-and-play workspace", image: "/WhatsApp Image 2026-12-08 at 11.27.06 AM.jpeg" },
   { title: "Workspaces from 1 to 25 seats", image: "/WhatsApp Image 2026-12-08 at 11.27.06 AM (1).jpeg" },
   { title: "Cabin spaces", image: "/WhatsApp Image 2026-12-08 at 11.27.07 AM.jpeg" },
-  { title: "Meeting rooms & event spaces", image: "/WhatsApp Image 2026-12-08 at 11.27.07 AM (1).jpeg" },
+  { title: "Meeting rooms & events spaces", image: "/WhatsApp Image 2026-12-08 at 11.27.07 AM (1).jpeg" },
   { title: "Enhanced ergonomic setups", image: "/WhatsApp Image 2026-12-08 at 11.27.07 AM (2).jpeg" },
-  { title: "Breakout & lounge areas", image: "/WhatsApp Image 2026-12-08 at 11.27.08 AM.jpeg" },
 ];
 
 const plans = [
