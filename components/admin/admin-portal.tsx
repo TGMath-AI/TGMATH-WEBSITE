@@ -65,6 +65,18 @@ type ApplicationRow = {
   created_at: string;
 };
 
+type JobApplicationRow = {
+  id: string;
+  job_title: string;
+  applicant_name: string;
+  applicant_email: string;
+  applicant_phone: string;
+  linkedin_url?: string;
+  resume_url?: string;
+  cover_note?: string;
+  created_at: string;
+};
+
 export function AdminPortal() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>("tenders");
@@ -127,18 +139,20 @@ export function AdminPortal() {
   // Enquiries & Applications state
   const [enquiries, setEnquiries] = useState<EnquiryRow[]>([]);
   const [applications, setApplications] = useState<ApplicationRow[]>([]);
+  const [jobApplications, setJobApplications] = useState<JobApplicationRow[]>([]);
 
   const [isBusy, setIsBusy] = useState(false);
 
   const loadAll = async () => {
     try {
-      const [tRes, cRes, mRes, bRes, eRes, aRes] = await Promise.all([
+      const [tRes, cRes, mRes, bRes, eRes, aRes, jaRes] = await Promise.all([
         fetch("/api/tenders"),
         fetch("/api/careers?all=true"),
         fetch("/api/news"),
         fetch("/api/board"),
         fetch("/api/contact"),
         fetch("/api/applications"),
+        fetch("/api/careers/apply"),
       ]);
 
       if (tRes.ok) {
@@ -165,6 +179,10 @@ export function AdminPortal() {
       if (aRes.ok) {
         const d = await aRes.json();
         if (Array.isArray(d.applications)) setApplications(d.applications);
+      }
+      if (jaRes.ok) {
+        const d = await jaRes.json();
+        if (Array.isArray(d.jobApplications)) setJobApplications(d.jobApplications);
       }
     } catch {
       setSource("fallback");
@@ -1553,6 +1571,54 @@ export function AdminPortal() {
                       <p className="text-xs text-muted-foreground">{eq.organization}</p>
                     )}
                     <p className="text-sm text-foreground/90">{eq.message}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div>
+            <h2 className="font-display text-2xl mb-4">
+              Job Applications ({jobApplications.length})
+            </h2>
+            {jobApplications.length === 0 ? (
+              <p className="text-sm text-muted-foreground border border-foreground/10 p-6">
+                No job applications recorded yet.
+              </p>
+            ) : (
+              <div className="grid gap-px bg-foreground/10">
+                {jobApplications.map((ja) => (
+                  <div key={ja.id} className="bg-background p-5 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                      <div>
+                        <h3 className="font-display text-xl">{ja.applicant_name}</h3>
+                        <p className="text-xs text-muted-foreground">
+                          {ja.job_title} · {ja.applicant_email} · {ja.applicant_phone}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground">
+                        <span>{new Date(ja.created_at).toLocaleDateString()}</span>
+                        {ja.resume_url && (
+                          <a
+                            href={ja.resume_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 border border-foreground/20 px-2.5 py-1 text-foreground hover:bg-foreground/5"
+                          >
+                            <Download className="w-3 h-3" />
+                            Resume PDF
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                    {ja.linkedin_url && (
+                      <p className="text-xs font-mono text-muted-foreground">
+                        LinkedIn: {ja.linkedin_url}
+                      </p>
+                    )}
+                    {ja.cover_note && (
+                      <p className="text-sm text-foreground/85">{ja.cover_note}</p>
+                    )}
                   </div>
                 ))}
               </div>

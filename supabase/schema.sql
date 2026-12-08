@@ -81,6 +81,25 @@ create table if not exists public.career_documents (
 create index if not exists idx_career_documents_career_id on public.career_documents (career_id);
 
 -- -----------------------------------------------------------------------------
+-- 2b. Job Applications (/careers, /api/careers/apply)
+-- -----------------------------------------------------------------------------
+create table if not exists public.job_applications (
+  id uuid primary key default gen_random_uuid(),
+  career_id text default '',
+  job_title text not null,
+  applicant_name text not null,
+  applicant_email text not null,
+  applicant_phone text not null,
+  linkedin_url text default '',
+  resume_url text default '',
+  cover_note text default '',
+  status text not null default 'submitted',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_job_applications_created_at on public.job_applications (created_at desc);
+
+-- -----------------------------------------------------------------------------
 -- 3. Tenders & Tender Documents (/tenders, /api/tenders)
 -- -----------------------------------------------------------------------------
 create table if not exists public.tenders (
@@ -194,6 +213,7 @@ create policy "Public read access for TG MATH storage"
 alter table public.applications enable row level security;
 alter table public.careers enable row level security;
 alter table public.career_documents enable row level security;
+alter table public.job_applications enable row level security;
 alter table public.tenders enable row level security;
 alter table public.tender_documents enable row level security;
 alter table public.news_articles enable row level security;
