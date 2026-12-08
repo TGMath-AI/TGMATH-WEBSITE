@@ -159,6 +159,18 @@ create table if not exists public.contact_enquiries (
 );
 
 -- -----------------------------------------------------------------------------
+-- 6b. Admin Users (/api/admin/login) — salted scrypt password hashes
+-- -----------------------------------------------------------------------------
+create table if not exists public.admin_users (
+  id uuid primary key default gen_random_uuid(),
+  username text not null unique,
+  password_hash text not null,
+  role text not null default 'admin',
+  is_active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+-- -----------------------------------------------------------------------------
 -- 7. Dedicated Supabase Storage Buckets
 -- -----------------------------------------------------------------------------
 insert into storage.buckets (id, name, public)
@@ -187,6 +199,7 @@ alter table public.tender_documents enable row level security;
 alter table public.news_articles enable row level security;
 alter table public.board_members enable row level security;
 alter table public.contact_enquiries enable row level security;
+alter table public.admin_users enable row level security;
 
 drop policy if exists "Public read careers" on public.careers;
 create policy "Public read careers" on public.careers for select using (true);

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { getSupabaseAdmin } from "@/lib/supabase";
 
 function escapeHtml(value: string) {
@@ -12,6 +13,9 @@ function escapeHtml(value: string) {
 }
 
 export async function GET() {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   const supabase = getSupabaseAdmin();
   if (!supabase) {
     return NextResponse.json({ source: "fallback", enquiries: [] });

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   ArrowDown,
   ArrowUp,
@@ -8,6 +9,7 @@ import {
   Check,
   Download,
   FileText,
+  LogOut,
   Mail,
   Newspaper,
   Pencil,
@@ -64,6 +66,7 @@ type ApplicationRow = {
 };
 
 export function AdminPortal() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>("tenders");
   const [source, setSource] = useState<string>("loading");
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -720,11 +723,20 @@ export function AdminPortal() {
         <span>
           BACKEND STATUS:{" "}
           <strong className="uppercase">
-            {source === "supabase"
-              ? "Connected to Supabase (PostgreSQL + Storage)"
-              : "Fallback Mode (Add Supabase keys to .env.local for live persistence)"}
+            {source === "supabase" ? "Connected" : "Fallback Mode"}
           </strong>
         </span>
+        <button
+          type="button"
+          onClick={async () => {
+            await fetch("/api/admin/logout", { method: "POST" });
+            router.refresh();
+          }}
+          className="inline-flex items-center gap-1.5 border border-foreground/20 px-3 py-1.5 hover:bg-foreground/5 transition-colors"
+        >
+          <LogOut className="w-3.5 h-3.5" />
+          Sign out
+        </button>
       </div>
 
       {/* Navigation Tabs */}

@@ -6,14 +6,20 @@ import {
   SectionLabel,
 } from "@/components/pages/page-shell";
 import { AdminPortal } from "@/components/admin/admin-portal";
+import { AdminLogin } from "@/components/admin/admin-login";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 
 export const metadata: Metadata = {
   title: "Admin Portal — TG MATH AI Centre of Excellence",
   description:
-    "Manage tenders, procurement notices, and PDF documents exclusively through the TG MATH Admin Portal.",
+    "Manage tenders, careers, media coverage, board members, and enquiries through the TG MATH Admin Portal.",
 };
 
-export default function AdminPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AdminPage() {
+  const authenticated = await isAdminAuthenticated();
+
   return (
     <PageShell>
       <PageHero
@@ -29,18 +35,23 @@ export default function AdminPage() {
             Portal.
           </>
         }
-        lead="Manage Tenders, Careers, Media / In the News, Board of Directors, and Enquiries & Applications backed by Supabase."
+        lead="Manage Tenders, Careers, Media / In the News, Board of Directors, and Enquiries & Applications."
       />
 
       <PageSection className="border-b-0">
-        <div className="max-w-2xl mb-10">
-          <SectionLabel>Content &amp; operations</SectionLabel>
-          <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
-            Manage TG MATH modules.
-          </h2>
-        </div>
-
-        <AdminPortal />
+        {authenticated ? (
+          <>
+            <div className="max-w-2xl mb-10">
+              <SectionLabel>Content &amp; operations</SectionLabel>
+              <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+                Manage TG MATH modules.
+              </h2>
+            </div>
+            <AdminPortal />
+          </>
+        ) : (
+          <AdminLogin />
+        )}
       </PageSection>
     </PageShell>
   );

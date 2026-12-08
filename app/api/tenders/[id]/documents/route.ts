@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { STORAGE_BUCKETS, getSupabaseAdmin } from "@/lib/supabase";
 
 function formatBytes(bytes: number) {
@@ -11,6 +12,9 @@ export async function POST(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   const { id: tenderId } = await context.params;
   const supabase = getSupabaseAdmin();
 
