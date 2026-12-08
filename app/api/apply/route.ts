@@ -153,44 +153,47 @@ export async function POST(request: Request) {
   const supabase = getSupabaseAdmin();
   let savedToDb = false;
   if (supabase) {
-    const { error: dbError } = await supabase.from("applications").insert({
-      program: data.program || "co-working",
-      founder_first_name: data.founderFirstName,
-      founder_last_name: data.founderLastName || "",
-      founder_email: data.founderEmail,
-      founder_phone: data.founderPhone,
-      founder_linkedin: data.founderLinkedIn || "",
-      startup_name: data.startupName,
-      startup_website: data.startupWebsite || "",
-      startup_description: data.startupDescription,
-      hq_city: data.hqCity || "",
-      incorporated: data.incorporated || "",
-      pitch_deck: data.pitchDeck || "",
-      product_name: data.productName || "",
-      product_description: data.productDescription || "",
-      core_technology: data.coreTechnology || "",
-      technology: Array.isArray(data.technology) ? data.technology : [],
-      trl: Number.isFinite(data.trl) ? data.trl : 1,
-      test_report: data.testReport || "",
-      has_ip: data.hasIp || "",
-      first_time_founder: data.firstTimeFounder || "",
-      accomplishments: data.accomplishments || "",
-      num_founders: data.numFounders || "",
-      team_size: data.teamSize || "",
-      sector: data.sector || "",
-      ideal_customer: data.idealCustomer || "",
-      use_cases: data.useCases || "",
-      business_model: Array.isArray(data.businessModel) ? data.businessModel : [],
-      num_customers: data.numCustomers || "",
-      marquee_customers: data.marqueeCustomers || "",
-      mrr: data.mrr || "",
-      annual_revenue: data.annualRevenue || "",
-      raised_funding: data.raisedFunding || "",
-    });
-    if (dbError) {
-      return NextResponse.json({ error: dbError.message }, { status: 500 });
+    try {
+      const { error: dbError } = await supabase.from("applications").insert({
+        program: data.program || "co-working",
+        founder_first_name: data.founderFirstName,
+        founder_last_name: data.founderLastName || "",
+        founder_email: data.founderEmail,
+        founder_phone: data.founderPhone,
+        founder_linkedin: data.founderLinkedIn || "",
+        startup_name: data.startupName,
+        startup_website: data.startupWebsite || "",
+        startup_description: data.startupDescription,
+        hq_city: data.hqCity || "",
+        incorporated: data.incorporated || "",
+        pitch_deck: data.pitchDeck || "",
+        product_name: data.productName || "",
+        product_description: data.productDescription || "",
+        core_technology: data.coreTechnology || "",
+        technology: Array.isArray(data.technology) ? data.technology : [],
+        trl: Number.isFinite(data.trl) ? data.trl : 1,
+        test_report: data.testReport || "",
+        has_ip: data.hasIp || "",
+        first_time_founder: data.firstTimeFounder || "",
+        accomplishments: data.accomplishments || "",
+        num_founders: data.numFounders || "",
+        team_size: data.teamSize || "",
+        sector: data.sector || "",
+        ideal_customer: data.idealCustomer || "",
+        use_cases: data.useCases || "",
+        business_model: Array.isArray(data.businessModel) ? data.businessModel : [],
+        num_customers: data.numCustomers || "",
+        marquee_customers: data.marqueeCustomers || "",
+        mrr: data.mrr || "",
+        annual_revenue: data.annualRevenue || "",
+        raised_funding: data.raisedFunding || "",
+      });
+      if (!dbError) {
+        savedToDb = true;
+      }
+    } catch {
+      // Continue to send email alert even if DB insert fails
     }
-    savedToDb = true;
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -206,7 +209,12 @@ export async function POST(request: Request) {
 
   const resend = new Resend(apiKey);
   const to = process.env.APPLICATIONS_EMAIL_TO ?? "Reachus@tgmath.org";
-  const from = process.env.APPLICATIONS_EMAIL_FROM ?? "TG MATH <noreply@tgmath.org>";
+  const rawFrom = process.env.APPLICATIONS_EMAIL_FROM?.trim();
+  const from = rawFrom
+    ? rawFrom.includes("@")
+      ? rawFrom
+      : `${rawFrom} <noreply@tgmath.org>`
+    : "TG MATH <noreply@tgmath.org>";
 
   try {
     const { error } = await resend.emails.send({

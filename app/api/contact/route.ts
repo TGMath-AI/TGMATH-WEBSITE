@@ -64,24 +64,31 @@ export async function POST(request: Request) {
 
   const supabase = getSupabaseAdmin();
   let savedToDb = false;
+  let dbErrorMsg: string | null = null;
 
   if (supabase) {
-    const { error: dbError } = await supabase.from("contact_enquiries").insert({
-      name,
-      email,
-      organization,
-      topic,
-      message,
-    });
+    try {
+      const { error: dbError } = await supabase.from("contact_enquiries").insert({
+        name,
+        email,
+        organization,
+        topic,
+        message,
+      });
 
-    if (dbError) {
-      return NextResponse.json({ error: dbError.message }, { status: 500 });
+      if (dbError) {
+        dbErrorMsg = dbError.message;
+      } else {
+        savedToDb = true;
+      }
+    } catch (err) {
+      dbErrorMsg = err instanceof Error ? err.message : "Database insert failed.";
     }
-    savedToDb = true;
   }
 
   const apiKey = process.env.RESEND_API_KEY;
   let emailSent = false;
+  let emailErrorMsg: string | null = null;
 
   if (apiKey) {
     const resend = new Resend(apiKey);
@@ -89,8 +96,12 @@ export async function POST(request: Request) {
       process.env.CONTACT_EMAIL_TO ??
       process.env.APPLICATIONS_EMAIL_TO ??
       "Reachus@tgmath.org";
-    const from =
-      process.env.APPLICATIONS_EMAIL_FROM ?? "TG MATH <noreply@tgmath.org>";
+    const rawFrom = process.env.APPLICATIONS_EMAIL_FROM?.trim();
+    const from = rawFrom
+      ? rawFrom.includes("@")
+        ? rawFrom
+        : `${rawFrom} <noreply@tgmath.org>`
+      : "TG MATH <noreply@tgmath.org>";
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tgmath.org";
 
     try {
@@ -114,20 +125,27 @@ export async function POST(request: Request) {
           </div>
         `,
       });
-      if (!mailError) {
+      if (mailError) {
+        emailErrorMsg = mailError.message;
+      } else {
         emailSent = true;
       }
-    } catch {
-      // Email failure should not fail DB persistence if savedToDb is true
+    } catch (err) {
+      emailErrorMsg = err instanceof Error ? err.message : "Failed to send email.";
     }
+  } else {
+    emailErrorMsg = "RESEND_API_KEY is not configured.";
   }
 
   if (!savedToDb && !emailSent) {
     return NextResponse.json(
-      { error: "Neither database nor email service is configured." },
-      { status: 503 }
+      { error: dbErrorMsg || emailErrorMsg || "Unable to submit enquiry." },
+      { status: 500 }
     );
   }
 
-  return NextResponse.json({ ok: true, savedToDb, emailSent }, { status: 201 });
+  return NextResponse.json(
+    { ok: true, savedToDb, emailSent, emailError: emailErrorMsg },
+    { status: 201 }
+  );
 }
