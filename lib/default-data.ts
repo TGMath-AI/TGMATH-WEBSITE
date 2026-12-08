@@ -341,7 +341,7 @@ export const defaultBoardMembers: BoardMember[] = [
     affiliation: "Hon'ble Minister for Planning, Government of Telangana",
     category: "Chairperson",
     bio: "Provides strategic vision and institutional leadership as Chairperson of TG MATH AI Centre of Excellence under the Planning Department, Government of Telangana.",
-    photo: "/placeholder-user.jpg",
+    photo: "/bd-1.jpeg",
   },
   {
     id: "bod-2",
@@ -350,7 +350,7 @@ export const defaultBoardMembers: BoardMember[] = [
     affiliation: "Principal Secretary / Secretary to Govt, Planning Department",
     category: "Vice-Chairperson",
     bio: "Oversees policy alignment, governance, and state-level AI ecosystem initiatives for TG MATH AI Centre of Excellence.",
-    photo: "/placeholder-user.jpg",
+    photo: "/bd-2.jpeg",
   },
   {
     id: "bod-3",
@@ -377,7 +377,7 @@ export const defaultBoardMembers: BoardMember[] = [
     affiliation: "TG MATH AI Centre of Excellence",
     category: "Managing Director & CEO",
     bio: "Leads executive operations, startup acceleration, GPU/compute infrastructure enablement, and partner programmes at TG MATH.",
-    photo: "/placeholder-user.jpg",
+    photo: "/bd-5.jpeg",
   },
   {
     id: "bod-6",

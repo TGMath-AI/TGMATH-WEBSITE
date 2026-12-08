@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  { title: "Plug-and-play workspace", image: "/img1.webp" },
-  { title: "Workspaces from 1 to 25 seats", image: "/img2.webp" },
-  { title: "Cabin spaces", image: "/img3.webp" },
-  { title: "Meeting rooms & event spaces", image: "/img4.webp" },
-  { title: "Enhanced ergonomic setups", image: "/img5.webp" },
-  { title: "Breakout & lounge areas", image: "/img7.webp" },
+  { title: "Plug-and-play workspace", image: "/WhatsApp Image 2026-12-08 at 11.27.06 AM.jpeg" },
+  { title: "Workspaces from 1 to 25 seats", image: "/WhatsApp Image 2026-12-08 at 11.27.06 AM (1).jpeg" },
+  { title: "Cabin spaces", image: "/WhatsApp Image 2026-12-08 at 11.27.07 AM.jpeg" },
+  { title: "Meeting rooms & event spaces", image: "/WhatsApp Image 2026-12-08 at 11.27.07 AM (1).jpeg" },
+  { title: "Enhanced ergonomic setups", image: "/WhatsApp Image 2026-12-08 at 11.27.07 AM (2).jpeg" },
+  { title: "Breakout & lounge areas", image: "/WhatsApp Image 2026-12-08 at 11.27.08 AM.jpeg" },
 ];
 
 const plans = [
@@ -171,12 +171,12 @@ export default function CoWorkingPage() {
               <PrimaryLink href="#apply">Looking for seats?</PrimaryLink>
             </div>
           </div>
-          <div className="aspect-[4/3] overflow-hidden">
+          <div className="aspect-[4/3] overflow-hidden bg-foreground/[0.02] border border-foreground/10 flex items-center justify-center p-12">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/img9.jpeg"
-              alt="Startup community members at T-Hub"
-              className="w-full h-full object-cover"
+              src="/brand/tg-math-blue.png"
+              alt="TG MATH AI Centre of Excellence"
+              className="w-full max-w-sm h-auto object-contain"
             />
           </div>
         </div>

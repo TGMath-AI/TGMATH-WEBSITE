@@ -62,7 +62,16 @@ export default async function BoardOfDirectorsPage() {
             Directors.
           </>
         }
-        lead="TG MATH AI Centre of Excellence is governed by a distinguished Board representing the Government of Telangana, the Department of Science and Technology (GoI), academia, and the innovation ecosystem."
+        lead={
+          <>
+            TG MATH AI Centre of Excellence is governed by a distinguished Board representing the
+            Government of Telangana, the Department of Science and Technology (GoI), academia, and
+            the innovation ecosystem.
+            <span className="block mt-4 font-mono text-xs tracking-wider uppercase text-foreground/80">
+              Constituted in accordance with the Government of Telangana&apos;s G.O.Rt.No.275.
+            </span>
+          </>
+        }
       />
 
       <PageSection className="border-b-0">
@@ -84,7 +93,7 @@ export default async function BoardOfDirectorsPage() {
                 <img
                   src={member.photo}
                   alt={member.name}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                  className="w-full h-full object-cover object-top transition-all duration-500"
                 />
                 <span className="absolute top-3 left-3 font-mono text-[10px] tracking-widest uppercase bg-background/90 backdrop-blur-sm border border-foreground/15 px-2.5 py-1 text-foreground">
                   {member.category}
