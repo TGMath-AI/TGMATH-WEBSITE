@@ -137,9 +137,7 @@ export async function POST(request: Request) {
   if (apiKey) {
     const resend = new Resend(apiKey);
     const to =
-      process.env.CAREERS_EMAIL_TO ??
-      process.env.APPLICATIONS_EMAIL_TO ??
-      "Reachus@tgmath.org";
+      process.env.CAREERS_EMAIL_TO ?? "hr@tgmath.org";
     const rawFrom = process.env.APPLICATIONS_EMAIL_FROM?.trim();
     const from = rawFrom
       ? rawFrom.includes("@")

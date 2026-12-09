@@ -31,7 +31,7 @@ export default function CareersPage() {
           </>
         }
         lead="Join TG MATH AI Centre of Excellence at T-Hub, Hyderabad. Explore open roles across AI infrastructure, startup incubation, data platforms, and ecosystem operations—and download official Job Description PDFs."
-        actions={<PrimaryLink href="mailto:Reachus@tgmath.org">Send general application</PrimaryLink>}
+        actions={<PrimaryLink href="mailto:hr@tgmath.org">Send general application</PrimaryLink>}
       />
 
       <PageSection className="border-b-0">
