@@ -7,17 +7,32 @@ type Post = { slug: string; title: string; teaser: string; paragraphs: string[] 
 
 const allPosts = posts as Post[];
 
+
 export const metadata: Metadata = {
-  title: "Blog — MATH at T-Hub",
+  title: {
+    absolute: "AI & Technology Blog | Startup Insights | TGMath",
+  },
   description:
-    "Insights, ideas, and perspectives on artificial intelligence, technology, startups, and innovation.",
+    "Explore TGMath articles and insights on artificial intelligence, machine learning, emerging technologies, startup growth, innovation and the AI ecosystem in Telangana.",
+  alternates: {
+    canonical: "/resources/blog",
+  },
+  openGraph: {
+    title: "AI & Technology Blog | Startup Insights | TGMath",
+    description:
+      "Read the latest insights on AI, machine learning, technology innovation and startup development from TGMath.",
+    url: "https://tgmath.org/resources/blog",
+    siteName: "TGMath",
+    type: "website",
+  },
 };
+
 
 export default function BlogPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Blog"
+        eyebrow="TGMath Blog · AI & Innovation"
         breadcrumbs={[
           { name: "Home", href: "/" },
           { name: "Resources", href: "/resources/blog" },
