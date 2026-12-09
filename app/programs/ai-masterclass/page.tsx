@@ -8,10 +8,24 @@ import {
   OutlineLink,
 } from "@/components/pages/page-shell";
 
+
 export const metadata: Metadata = {
-  title: "AI Masterclass — Learn AI & ML with MATH by T-Hub",
+  title: {
+    absolute: "AI Masterclass in Telangana | Practical AI Training | TGMath",
+  },
   description:
-    "Free, practical AI Masterclasses for startup founders, business leaders, and SMEs who want to make AI work for their business.",
+    "Explore TGMath AI Masterclasses for startup founders, entrepreneurs, business leaders and MSMEs. Learn practical AI applications, business automation, AI agents and strategies through expert-led sessions.",
+  alternates: {
+    canonical: "/programs/ai-masterclass",
+  },
+  openGraph: {
+    title: "AI Masterclass | Practical AI Training for Businesses | TGMath",
+    description:
+      "Learn how to apply artificial intelligence to business growth, automation and customer engagement through practical AI Masterclasses from TGMath.",
+    url: "https://tgmath.org/programs/ai-masterclass",
+    siteName: "TGMath",
+    type: "website",
+  },
 };
 
 const sessions = [
