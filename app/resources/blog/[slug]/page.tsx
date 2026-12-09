@@ -81,9 +81,16 @@ export default async function BlogPostPage({
 };
 
   return (
-    <PageShell>
-      <PageHero
-        eyebrow="TGMath Blog · AI & Innovation"
+  <PageShell>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c"),
+      }}
+    />
+
+    <PageHero
+      eyebrow="TGMath Blog · AI & Innovation"
         breadcrumbs={[
           { name: "Home", href: "/" },
           { name: "Blog", href: "/resources/blog" },
