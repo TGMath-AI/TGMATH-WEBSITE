@@ -1,3 +1,4 @@
+
 import type { MetadataRoute } from "next";
 import posts from "@/content/blog-posts.json";
 
@@ -28,15 +29,21 @@ const publicRoutes = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://tgmath.org"
-  ).origin;
+  const siteUrl = "https://tgmath.org";
 
   const staticPages = publicRoutes.map((route) => ({
     url: new URL(route, siteUrl).toString(),
+    changeFrequency: "weekly" as const,
+    priority: route === "/" ? 1 : 0.7,
   }));
+
   const blogPages = (posts as Post[]).map((post) => ({
-    url: new URL(`/resources/blog/${post.slug}`, siteUrl).toString(),
+    url: new URL(
+      `/resources/blog/${post.slug}`,
+      siteUrl
+    ).toString(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
   }));
 
   return [...staticPages, ...blogPages];
