@@ -66,6 +66,7 @@ const organizationSchema = {
     "TG MATH AI Centre of Excellence is a not-for-profit organization established by the Government of Telangana to empower AI-first startups, encourage innovation and accelerate AI adoption.",
 };
 
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -74,9 +75,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+          }}
+        />
         {children}
         <Analytics />
       </body>
     </html>
-  )
+  );
 }
+
