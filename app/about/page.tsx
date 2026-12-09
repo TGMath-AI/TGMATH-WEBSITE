@@ -64,7 +64,7 @@ export default function AboutPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="About MATH"
+        eyebrow="About TGMath"
         breadcrumbs={[
           { name: "Home", href: "/" },
           { name: "About", href: "/about" },
