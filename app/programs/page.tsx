@@ -2,11 +2,26 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { PageShell, PageHero, PageSection } from "@/components/pages/page-shell";
 
+
 export const metadata: Metadata = {
-  title: "Programs — MATH at T-Hub",
+  title: {
+    absolute: "AI & Startup Programs | TGMath",
+  },
   description:
-    "Explore MATH programs: MATH Nuage virtual incubation, AI Masterclass, and Corporate Innovation.",
+    "Explore TGMath programs, including MATH Nuage virtual incubation, AI Masterclass, and Corporate Innovation. Discover opportunities for AI startups, learning and enterprise collaboration.",
+  alternates: {
+    canonical: "/programs",
+  },
+  openGraph: {
+    title: "AI & Startup Programs | TGMath",
+    description:
+      "Discover TGMath's AI incubation, masterclass and corporate innovation programs for startups, learners and enterprises.",
+    url: "https://tgmath.org/programs",
+    siteName: "TGMath",
+    type: "website",
+  },
 };
+
 
 const programs = [
   {
