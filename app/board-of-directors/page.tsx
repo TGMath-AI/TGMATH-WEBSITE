@@ -9,11 +9,26 @@ import {
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { defaultBoardMembers, type BoardMember } from "@/lib/default-data";
 
+
 export const metadata: Metadata = {
-  title: "Board of Directors — TG MATH AI Centre of Excellence",
+  title: {
+    absolute: "Board of Directors | TGMath AI Centre of Excellence",
+  },
   description:
-    "Meet the Board of Directors guiding governance, strategy, and ecosystem impact at TG MATH AI Centre of Excellence.",
+    "Meet the Board of Directors of TG MATH AI Centre of Excellence, Telangana. Learn about the leaders representing government, academia, science and technology, and the AI innovation ecosystem.",
+  alternates: {
+    canonical: "/board-of-directors",
+  },
+  openGraph: {
+    title: "Board of Directors | TGMath",
+    description:
+      "Discover the leadership and governance guiding TG MATH AI Centre of Excellence and Telangana's AI innovation ecosystem.",
+    url: "https://tgmath.org/board-of-directors",
+    siteName: "TGMath",
+    type: "website",
+  },
 };
+
 
 export const dynamic = "force-dynamic";
 
@@ -92,7 +107,7 @@ export default async function BoardOfDirectorsPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={member.photo}
-                  alt={member.name}
+                  alt={`${member.name} - ${member.designation}, TG MATH Board of Directors`}
                   className="w-full h-full object-cover object-top transition-all duration-500"
                 />
                 <span className="absolute top-3 left-3 font-mono text-[10px] tracking-widest uppercase bg-background/90 backdrop-blur-sm border border-foreground/15 px-2.5 py-1 text-foreground">
