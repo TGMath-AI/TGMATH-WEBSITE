@@ -80,17 +80,18 @@ export default async function BlogPostPage({
   },
 };
 
+  
   return (
-  <PageShell>
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c"),
-      }}
-    />
+    <PageShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c"),
+        }}
+      />
 
-    <PageHero
-      eyebrow="TGMath Blog · AI & Innovation"
+      <PageHero
+        eyebrow="TGMath Blog · AI & Innovation"
         breadcrumbs={[
           { name: "Home", href: "/" },
           { name: "Blog", href: "/resources/blog" },
@@ -124,7 +125,9 @@ export default async function BlogPostPage({
               href={`/resources/blog/${p.slug}`}
               className="bg-background p-8 group hover:bg-foreground/[0.02] transition-colors flex flex-col"
             >
-              <h3 className="font-display text-xl leading-snug mb-3 flex-1">{p.title}</h3>
+              <h3 className="font-display text-xl leading-snug mb-3 flex-1">
+                {p.title}
+              </h3>
               <span className="inline-flex items-center gap-2 text-sm font-medium group-hover:gap-3 transition-all">
                 Read more
                 <ArrowUpRight className="w-4 h-4" />
@@ -135,4 +138,4 @@ export default async function BlogPostPage({
       </PageSection>
     </PageShell>
   );
-}
+
