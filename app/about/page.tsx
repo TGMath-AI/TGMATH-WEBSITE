@@ -10,8 +10,11 @@ import {
 } from "@/components/pages/page-shell";
 
 
+
 export const metadata: Metadata = {
-  title: "About TGMath | AI Innovation & Machine Learning",
+  title: {
+    absolute: "About TGMath | AI Innovation & Machine Learning",
+  },
   description:
     "Learn about TGMath AI Centre of Excellence, established by the Government of Telangana. Discover our mission to empower AI startups, support research and accelerate AI innovation across industries.",
 
@@ -28,7 +31,6 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
-
 
 const whyMath = [
   {
