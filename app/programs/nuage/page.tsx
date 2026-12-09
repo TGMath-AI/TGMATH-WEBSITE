@@ -11,11 +11,26 @@ import {
 } from "@/components/pages/page-shell";
 import { ApplicationForm } from "@/components/co-working/application-form";
 
+
 export const metadata: Metadata = {
-  title: "MATH Nuage — Virtual Incubation for AI Startups",
+  title: {
+    absolute: "MATH Nuage | Virtual AI Startup Incubation Program",
+  },
   description:
-    "MATH Nuage provides a virtual incubation platform for entrepreneurs building machine learning, AI, and deep-tech solutions.",
+    "Explore MATH Nuage, a virtual incubation program for AI, machine learning and deep-tech startups. Access expert mentorship, technology resources, investor exposure and startup ecosystem connections.",
+  alternates: {
+    canonical: "/programs/nuage",
+  },
+  openGraph: {
+    title: "MATH Nuage | Virtual AI Startup Incubation Program",
+    description:
+      "Build, validate and scale your AI startup with virtual incubation, expert mentorship, technology resources and investor connections from MATH Nuage.",
+    url: "https://tgmath.org/programs/nuage",
+    siteName: "TGMath",
+    type: "website",
+  },
 };
+
 
 const whyNuage = [
   {
