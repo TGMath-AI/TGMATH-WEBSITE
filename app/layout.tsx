@@ -20,11 +20,41 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains'
 });
 
+
 export const metadata: Metadata = {
-  title: 'MATH — Machine Learning & AI Technology Hub at T-Hub',
-  description: 'TG MATH AI Centre of Excellence is a not-for-profit company incorporated under Section 8 of the Companies Act, 2013, established by the Government of Telangana under the Planning Department, supported by DST, GoI (NIDHI initiative). We empower AI-first startups, enable collaboration, and accelerate AI adoption across industries (both public & private enterprises).',
-  generator: 'v0.app',
-}
+  metadataBase: new URL("https://tgmath.org"),
+
+  title: {
+    default: "TGMath | AI, Machine Learning & Technology Innovation Hub",
+    template: "%s | TGMath",
+  },
+
+  description:
+    "TGMath AI Centre of Excellence is a not-for-profit organization established by the Government of Telangana. We empower AI-first startups, foster innovation, enable collaboration, and accelerate AI adoption across industries.",
+
+  applicationName: "TGMath",
+
+  keywords: [
+    "TGMath",
+    "TG MATH",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "AI Innovation",
+    "AI Startups",
+    "T-Hub",
+    "Telangana AI",
+  ],
+
+  openGraph: {
+    title: "TGMath | AI, Machine Learning & Technology Innovation Hub",
+    description:
+      "Empowering AI-first startups, innovation and AI adoption across industries.",
+    url: "https://tgmath.org",
+    siteName: "TGMath",
+    locale: "en_IN",
+    type: "website",
+  },
+};
 
 export default function RootLayout({
   children,
