@@ -97,7 +97,7 @@ export default function EventGalleryPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={ev.image}
-                  alt={ev.name}
+                  alt={`${ev.name} - AI and startup innovation event at TGMath, Hyderabad`}
                   className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
                 />
               </div>
