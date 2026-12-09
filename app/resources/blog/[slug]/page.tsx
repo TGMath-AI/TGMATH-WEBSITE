@@ -73,6 +73,10 @@ export default async function BlogPostPage({
   "headline": post.title,
   "description": post.teaser,
   "url": `https://tgmath.org/resources/blog/${slug}`,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://tgmath.org/resources/blog/${slug}`,
+  },
   "publisher": {
     "@type": "Organization",
     "name": "TG MATH AI Centre of Excellence",
