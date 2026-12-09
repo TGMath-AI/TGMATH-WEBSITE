@@ -67,6 +67,18 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const related = allPosts.filter((p) => p.slug !== slug).slice(0, 3);
+  const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.teaser,
+  "url": `https://tgmath.org/resources/blog/${slug}`,
+  "publisher": {
+    "@type": "Organization",
+    "name": "TG MATH AI Centre of Excellence",
+    "url": "https://tgmath.org",
+  },
+};
 
   return (
     <PageShell>
