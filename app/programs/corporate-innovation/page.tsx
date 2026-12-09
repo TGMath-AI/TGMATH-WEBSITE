@@ -9,11 +9,26 @@ import {
   FeatureGrid,
 } from "@/components/pages/page-shell";
 
+
 export const metadata: Metadata = {
-  title: "Corporate Innovation — MATH at T-Hub",
+  title: {
+    absolute: "Corporate Innovation | Enterprise-Startup Collaboration | TGMath",
+  },
   description:
-    "Connect enterprises with startups to co-create solutions, accelerate R&D, and bring new approaches to real innovation challenges.",
+    "Discover TGMath Corporate Innovation, connecting enterprises with AI and deep-tech startups to accelerate R&D, co-create solutions, explore pilot projects and solve real business challenges.",
+  alternates: {
+    canonical: "/programs/corporate-innovation",
+  },
+  openGraph: {
+    title: "Corporate Innovation | Enterprise-Startup Collaboration | TGMath",
+    description:
+      "Connect with innovative startups, accelerate research and development, and build solutions to enterprise challenges through TGMath Corporate Innovation.",
+    url: "https://tgmath.org/programs/corporate-innovation",
+    siteName: "TGMath",
+    type: "website",
+  },
 };
+
 
 const forCorporates = [
   {
