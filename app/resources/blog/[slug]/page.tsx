@@ -12,6 +12,7 @@ export function generateStaticParams() {
   return allPosts.map((p) => ({ slug: p.slug }));
 }
 
+
 export async function generateMetadata({
   params,
 }: {
@@ -19,9 +20,38 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = allPosts.find((p) => p.slug === slug);
-  if (!post) return { title: "Blog — MATH at T-Hub" };
-  return { title: `${post.title} — MATH Blog`, description: post.teaser };
+
+  if (!post) {
+    return {
+      title: "Blog Article Not Found | TGMath",
+    };
+  }
+
+  const title = `${post.title} | AI & Technology Blog | TGMath`;
+
+  return {
+    title: {
+      absolute: title,
+    },
+    description: post.teaser,
+    alternates: {
+      canonical: `/resources/blog/${slug}`,
+    },
+    openGraph: {
+      title,
+      description: post.teaser,
+      url: `https://tgmath.org/resources/blog/${slug}`,
+      siteName: "TGMath",
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: post.teaser,
+    },
+  };
 }
+
 
 function isHeading(line: string) {
   return line.length < 70 && !/[.?!:]$/.test(line) && !line.includes(". ");
