@@ -56,6 +56,16 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "TG MATH AI Centre of Excellence",
+  "alternateName": ["TGMath", "TG MATH"],
+  "url": "https://tgmath.org",
+  "description":
+    "TG MATH AI Centre of Excellence is a not-for-profit organization established by the Government of Telangana to empower AI-first startups, encourage innovation and accelerate AI adoption.",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
