@@ -67,6 +67,7 @@ type ApplicationRow = {
 
 type JobApplicationRow = {
   id: string;
+  career_id?: string;
   job_title: string;
   applicant_name: string;
   applicant_email: string;
@@ -1077,63 +1078,136 @@ export function AdminPortal() {
           </form>
 
           <div className="grid gap-px bg-foreground/10">
-            {jobs.map((job) => (
-              <div key={job.id} className="bg-background p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span
-                      className={`font-mono text-[10px] uppercase px-2 py-0.5 ${
-                        job.isActive !== false
-                          ? "bg-foreground text-background"
-                          : "border border-foreground/20 text-muted-foreground"
-                      }`}
-                    >
-                      {job.isActive !== false ? "Published" : "Draft"}
-                    </span>
-                    <span className="font-mono text-xs text-muted-foreground">{job.department}</span>
-                  </div>
-                  <h3 className="font-display text-xl">{job.title}</h3>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {job.location} · {job.type} · {job.documents.length} JD PDF(s)
-                  </p>
-                </div>
+            {jobs.map((job) => {
+              const applicants = jobApplications.filter(
+                (a) => a.career_id === job.id || a.job_title === job.title
+              );
+              return (
+                <div key={job.id} className="bg-background p-6 space-y-5">
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <span
+                          className={`font-mono text-[10px] uppercase px-2 py-0.5 ${
+                            job.isActive !== false
+                              ? "bg-foreground text-background"
+                              : "border border-foreground/20 text-muted-foreground"
+                          }`}
+                        >
+                          {job.isActive !== false ? "Published" : "Draft"}
+                        </span>
+                        <span className="font-mono text-xs text-muted-foreground">{job.department}</span>
+                      </div>
+                      <h3 className="font-display text-xl">{job.title}</h3>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {job.location} · {job.type} · {job.documents.length} JD PDF(s) · {applicants.length} Applicant(s)
+                      </p>
+                    </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => void handleToggleJobPublished(job)}
-                    className="inline-flex items-center gap-1 text-xs border border-foreground/20 px-3 py-1.5"
-                  >
-                    <Check className="w-3.5 h-3.5" />
-                    {job.isActive !== false ? "Unpublish" : "Publish"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditingJobId(job.id);
-                      setJTitle(job.title);
-                      setJDept(job.department);
-                      setJLoc(job.location);
-                      setJType(job.type);
-                      setJSummary(job.summary);
-                      setJPublished(job.isActive !== false);
-                    }}
-                    className="inline-flex items-center gap-1 text-xs border border-foreground/20 px-3 py-1.5"
-                  >
-                    <Pencil className="w-3.5 h-3.5" />
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleDeleteJob(job.id)}
-                    className="inline-flex items-center gap-1 text-xs text-red-600 border border-red-500/30 px-3 py-1.5"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    Delete
-                  </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => void handleToggleJobPublished(job)}
+                        className="inline-flex items-center gap-1 text-xs border border-foreground/20 px-3 py-1.5"
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                        {job.isActive !== false ? "Unpublish" : "Publish"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingJobId(job.id);
+                          setJTitle(job.title);
+                          setJDept(job.department);
+                          setJLoc(job.location);
+                          setJType(job.type);
+                          setJSummary(job.summary);
+                          setJPublished(job.isActive !== false);
+                        }}
+                        className="inline-flex items-center gap-1 text-xs border border-foreground/20 px-3 py-1.5"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleDeleteJob(job.id)}
+                        className="inline-flex items-center gap-1 text-xs text-red-600 border border-red-500/30 px-3 py-1.5"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Applicants for this job */}
+                  <div className="border-t border-foreground/10 pt-4">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground mb-3">
+                      Applicants ({applicants.length})
+                    </p>
+                    {applicants.length === 0 ? (
+                      <p className="text-xs text-muted-foreground">
+                        No applications received for this role yet.
+                      </p>
+                    ) : (
+                      <div className="space-y-3">
+                        {applicants.map((ja) => (
+                          <div
+                            key={ja.id}
+                            className="border border-foreground/10 bg-foreground/[0.02] p-4 space-y-2"
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                              <div>
+                                <p className="font-medium text-sm">{ja.applicant_name}</p>
+                                <p className="text-xs text-muted-foreground">
+                                  <a href={`mailto:${ja.applicant_email}`} className="underline">
+                                    {ja.applicant_email}
+                                  </a>{" "}
+                                  ·{" "}
+                                  <a href={`tel:${ja.applicant_phone}`} className="underline">
+                                    {ja.applicant_phone}
+                                  </a>{" "}
+                                  · {new Date(ja.created_at).toLocaleDateString()}
+                                </p>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                {ja.linkedin_url && (
+                                  <a
+                                    href={ja.linkedin_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-xs font-mono border border-foreground/20 px-2.5 py-1 hover:bg-foreground/5"
+                                  >
+                                    LinkedIn / Portfolio
+                                  </a>
+                                )}
+                                {ja.resume_url && (
+                                  <a
+                                    href={ja.resume_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    download
+                                    className="inline-flex items-center gap-1 text-xs font-mono bg-foreground text-background px-3 py-1 hover:bg-foreground/90"
+                                  >
+                                    <Download className="w-3 h-3" />
+                                    Download Resume
+                                  </a>
+                                )}
+                              </div>
+                            </div>
+                            {ja.cover_note && (
+                              <p className="text-xs text-foreground/85 leading-relaxed">
+                                {ja.cover_note}
+                              </p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}

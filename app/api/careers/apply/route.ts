@@ -12,6 +12,14 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
+function row(label: string, value: string | undefined) {
+  if (!value) return "";
+  return `<tr>
+    <td style="padding:8px 16px 8px 0;color:#6b7280;font-size:13px;white-space:nowrap;vertical-align:top;">${label}</td>
+    <td style="padding:8px 0;font-size:13px;color:#111827;">${value}</td>
+  </tr>`;
+}
+
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -84,19 +92,36 @@ export async function POST(request: Request) {
     );
   }
 
+  if (!resumeFile) {
+    return NextResponse.json(
+      { error: "Resume / CV (PDF) is required." },
+      { status: 400 }
+    );
+  }
+
+  if (
+    resumeFile.type !== "application/pdf" &&
+    !resumeFile.name.toLowerCase().endsWith(".pdf")
+  ) {
+    return NextResponse.json(
+      { error: "Please upload a valid PDF resume (.pdf)." },
+      { status: 400 }
+    );
+  }
+
+  const resumeBuffer = Buffer.from(await resumeFile.arrayBuffer());
   const supabase = getSupabaseAdmin();
   let resumeUrl = "";
   let savedToDb = false;
 
-  if (supabase && resumeFile) {
+  if (supabase) {
     try {
       const safeName = resumeFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
       const storagePath = `applications/${Date.now()}-${safeName}`;
-      const buffer = Buffer.from(await resumeFile.arrayBuffer());
       const { error: upErr } = await supabase.storage
         .from(STORAGE_BUCKETS.careers)
-        .upload(storagePath, buffer, {
-          contentType: resumeFile.type || "application/pdf",
+        .upload(storagePath, resumeBuffer, {
+          contentType: "application/pdf",
           upsert: false,
         });
       if (!upErr) {
@@ -106,11 +131,9 @@ export async function POST(request: Request) {
         resumeUrl = urlData.publicUrl;
       }
     } catch {
-      // Continue even if resume upload fails
+      // Continue even if storage upload fails; PDF is still attached to email
     }
-  }
 
-  if (supabase) {
     try {
       const { error: dbError } = await supabase.from("job_applications").insert({
         career_id: careerId,
@@ -136,8 +159,7 @@ export async function POST(request: Request) {
 
   if (apiKey) {
     const resend = new Resend(apiKey);
-    const to =
-      process.env.CAREERS_EMAIL_TO ?? "hr@tgmath.org";
+    const to = process.env.CAREERS_EMAIL_TO ?? "hr@tgmath.org";
     const rawFrom = process.env.APPLICATIONS_EMAIL_FROM?.trim();
     const from = rawFrom
       ? rawFrom.includes("@")
@@ -145,6 +167,11 @@ export async function POST(request: Request) {
         : `${rawFrom} <noreply@tgmath.org>`
       : "TG MATH <noreply@tgmath.org>";
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tgmath.org";
+    const submittedAt = new Date().toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
 
     try {
       const { error: mailError } = await resend.emails.send({
@@ -152,19 +179,41 @@ export async function POST(request: Request) {
         to,
         replyTo: email,
         subject: `Job Application Alert — ${jobTitle} (${name})`,
+        attachments: [
+          {
+            filename: resumeFile.name,
+            content: resumeBuffer,
+          },
+        ],
         html: `
-          <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
-            <h2>New Job Application</h2>
-            <p><strong>Role:</strong> ${escapeHtml(jobTitle)}</p>
-            <p><strong>Applicant:</strong> ${escapeHtml(name)}</p>
-            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-            <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
-            ${linkedinUrl ? `<p><strong>LinkedIn / Portfolio:</strong> ${escapeHtml(linkedinUrl)}</p>` : ""}
-            ${resumeUrl ? `<p><strong>Resume PDF:</strong> <a href="${escapeHtml(resumeUrl)}">Download Resume</a></p>` : ""}
-            ${coverNote ? `<p><strong>Cover Note:</strong></p><p style="white-space:pre-wrap;background:#f7f7f7;padding:12px;border-radius:6px;">${escapeHtml(coverNote)}</p>` : ""}
-            <p style="margin-top:20px;font-size:13px;color:#555;">
-              View all applications in the <a href="${siteUrl}/admin">TG MATH Admin Portal</a>.
+          <div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;color:#111827;">
+            <h2 style="margin-bottom:4px;">New Job Application Received</h2>
+            <p style="color:#6b7280;margin-top:0;font-size:13px;">
+              Position: <strong>${escapeHtml(jobTitle)}</strong> · Submitted ${escapeHtml(submittedAt)} IST
             </p>
+
+            <table cellpadding="0" cellspacing="0" style="width:100%;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;margin:16px 0;padding:8px 0;">
+              ${row("Applicant Name", `<strong>${escapeHtml(name)}</strong>`)}
+              ${row("Email", `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`)}
+              ${row("Phone", `<a href="tel:${escapeHtml(phone)}">${escapeHtml(phone)}</a>`)}
+              ${linkedinUrl ? row("LinkedIn / Portfolio", `<a href="${escapeHtml(linkedinUrl)}">${escapeHtml(linkedinUrl)}</a>`) : ""}
+              ${row("Resume File", escapeHtml(resumeFile.name))}
+              ${resumeUrl ? row("Resume Link", `<a href="${escapeHtml(resumeUrl)}">Download Resume (PDF)</a>`) : ""}
+            </table>
+
+            ${
+              coverNote
+                ? `<div style="margin:16px 0;">
+                    <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#6b7280;margin-bottom:6px;">Cover Note</div>
+                    <p style="white-space:pre-wrap;background:#f9fafb;border:1px solid #e5e7eb;padding:12px;border-radius:6px;margin:0;font-size:13px;">${escapeHtml(coverNote)}</p>
+                  </div>`
+                : ""
+            }
+
+            <div style="margin-top:20px;font-size:13px;color:#4b5563;">
+              The applicant's Resume PDF is attached to this email${resumeUrl ? " and available via the download link above" : ""}.<br />
+              Manage all jobs and applicants in the <a href="${siteUrl}/admin">TG MATH Admin Portal</a>.
+            </div>
           </div>
         `,
       });

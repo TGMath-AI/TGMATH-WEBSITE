@@ -73,6 +73,11 @@ export function CareersDirectory() {
       return;
     }
 
+    if (!appResume) {
+      setApplyError("Please attach your Resume / CV (PDF).");
+      return;
+    }
+
     setIsApplying(true);
     setApplyError(null);
 
@@ -446,18 +451,21 @@ export function CareersDirectory() {
 
                 <div>
                   <label className="block text-sm font-medium mb-1.5">
-                    Resume / CV (PDF)
+                    Resume / CV (PDF) *
                   </label>
                   <label className="flex items-center justify-between gap-4 border border-dashed border-foreground/25 px-4 py-3 cursor-pointer hover:border-foreground/50 transition-colors">
                     <span className="flex items-center gap-2 text-xs text-muted-foreground truncate">
                       <Upload className="w-4 h-4 shrink-0 text-foreground" />
-                      {appResume ? appResume.name : "Attach your resume (.pdf)"}
+                      {appResume ? appResume.name : "Attach your resume (.pdf) — required"}
                     </span>
                     <input
                       type="file"
                       accept=".pdf,application/pdf"
                       className="sr-only"
-                      onChange={(e) => setAppResume(e.target.files?.[0] ?? null)}
+                      onChange={(e) => {
+                        setApplyError(null);
+                        setAppResume(e.target.files?.[0] ?? null);
+                      }}
                     />
                   </label>
                 </div>
