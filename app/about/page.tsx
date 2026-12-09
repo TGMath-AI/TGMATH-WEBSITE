@@ -9,11 +9,26 @@ import {
   FeatureGrid,
 } from "@/components/pages/page-shell";
 
+
 export const metadata: Metadata = {
-  title: "About MATH",
+  title: "About TGMath | AI Innovation & Machine Learning",
   description:
-    "MATH brings together startups, researchers, industry, academia, and government to turn promising ideas into impactful AI solutions.",
+    "Learn about TGMath AI Centre of Excellence, established by the Government of Telangana. Discover our mission to empower AI startups, support research and accelerate AI innovation across industries.",
+
+  alternates: {
+    canonical: "/about",
+  },
+
+  openGraph: {
+    title: "About TGMath | AI Innovation & Machine Learning",
+    description:
+      "Discover TGMath's mission, vision and role in empowering AI startups and advancing artificial intelligence innovation.",
+    url: "https://tgmath.org/about",
+    siteName: "TGMath",
+    type: "website",
+  },
 };
+
 
 const whyMath = [
   {
