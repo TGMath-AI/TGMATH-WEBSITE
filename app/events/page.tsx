@@ -11,11 +11,26 @@ import {
 import { EventsCalendar } from "@/components/events/events-calendar";
 import { PastEventsCarousel } from "@/components/events/past-events-carousel";
 
+
 export const metadata: Metadata = {
-  title: "Events — MATH at T-Hub",
+  title: {
+    absolute: "AI & Startup Events in Hyderabad | Workshops & Networking | TGMath",
+  },
   description:
-    "Discover upcoming events, workshops, networking sessions, startup showcases, and ecosystem programs at T-Hub.",
+    "Explore AI and technology events, startup workshops, networking sessions, masterclasses and innovation showcases at TGMath and T-Hub in Hyderabad. Discover upcoming events and ecosystem opportunities.",
+  alternates: {
+    canonical: "/events",
+  },
+  openGraph: {
+    title: "AI & Startup Events in Hyderabad | TGMath",
+    description:
+      "Discover upcoming AI workshops, startup events, networking sessions and technology innovation programs at TGMath and T-Hub.",
+    url: "https://tgmath.org/events",
+    siteName: "TGMath",
+    type: "website",
+  },
 };
+
 
 export default function EventsPage() {
   return (
