@@ -71,7 +71,7 @@ export default async function BlogPostPage({
   return (
     <PageShell>
       <PageHero
-        eyebrow="MATH Blog"
+        eyebrow="TGMath Blog · AI & Innovation"
         breadcrumbs={[
           { name: "Home", href: "/" },
           { name: "Blog", href: "/resources/blog" },
