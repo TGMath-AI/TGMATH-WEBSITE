@@ -8,11 +8,26 @@ import {
   OutlineLink,
 } from "@/components/pages/page-shell";
 
+
 export const metadata: Metadata = {
-  title: "Event Gallery — MATH at T-Hub",
+  title: {
+    absolute: "AI & Startup Event Gallery in Hyderabad | TGMath",
+  },
   description:
-    "A look back at past events across the MATH ecosystem—summits, showcases, hackathons, and galas bringing founders, mentors, and partners together.",
+    "Explore highlights from past TGMath events in Hyderabad, including MATHADEMIA 2024, MATH Innovation Gala 2024 and Global AI Summit 2024. Discover AI conferences, startup showcases and innovation events.",
+  alternates: {
+    canonical: "/events/gallery",
+  },
+  openGraph: {
+    title: "AI & Startup Event Gallery | TGMath",
+    description:
+      "Explore photos and highlights from AI summits, startup showcases and innovation events across the TGMath ecosystem in Hyderabad.",
+    url: "https://tgmath.org/events/gallery",
+    siteName: "TGMath",
+    type: "website",
+  },
 };
+
 
 const events = [
   {
