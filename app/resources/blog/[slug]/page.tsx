@@ -142,4 +142,5 @@ export default async function BlogPostPage({
       </PageSection>
     </PageShell>
   );
+}
 
